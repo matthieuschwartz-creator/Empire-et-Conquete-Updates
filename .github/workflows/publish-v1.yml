@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: matthieuschwartz-creator/Empire-et-Conquete.
-          ref: main
+          ref: 00f70935474c0754fe5957e0098bbdccd042f1da
           token: ${{ secrets.EMPIRE_SOURCE_TOKEN }}
           path: source
           persist-credentials: false
