@@ -1,0 +1,1875 @@
+<!doctype html><html lang="fr" data-version="1.0.2"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Empire &amp; Conquête V1.0</title><style>*{box-sizing:border-box}body{margin:0;background:#171e18;color:#eee3c5;font:14px Georgia;overflow:hidden}canvas{display:block;touch-action:none;width:100%;height:100%}#top{position:absolute;top:0;width:100%;background:#24271feb;padding:10px;text-align:center;border-bottom:2px solid #a68b51}#bottom button{font-size:12px;padding:7px}#bottom{position:absolute;bottom:0;width:100%;background:#24271ff5;padding:8px;border-top:2px solid #a68b51}button{background:#464b35;color:#f5e5bb;border:1px solid #a68b51;border-radius:5px;padding:10px;margin:2px;font:inherit}button:active{background:#827449}#msg{min-height:20px;color:#e5ca86}#help{font-size:12px;color:#c5c6b0}#zoom{position:absolute;right:8px;top:85px;display:grid}#menu{position:fixed;inset:0;z-index:10;background:radial-gradient(ellipse at top,#596348,#171e18 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px}#menu{overflow:auto;justify-content:safe center;gap:4px}#menu button{padding:5px}#menu h1{font-size:clamp(28px,6vw,48px);margin:0;color:#e5ca86}#menu button{width:min(300px,85vw);font-size:18px}#menu small{color:#c5c6b0}#pause,#manualPause,#devButton{position:absolute;top:75px;z-index:6;width:40px;height:40px;padding:4px;font-size:22px}#pause{left:8px}#manualPause{left:52px}#devButton{left:96px}#devButton[hidden]{display:none}#menu[hidden]{display:none}#menu{isolation:isolate;background:#151b19;gap:clamp(5px,1.3vh,12px);padding:16px;justify-content:safe center}#menu:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#10161433,#10161477 35%,#101614e8 70%);pointer-events:none}#menu:after{content:"";position:absolute;inset:9px;border:1px solid #b69a6255;pointer-events:none;z-index:-1}.menuLandscape{position:absolute;inset:0;width:100%;height:100%;z-index:-2}.menuCrest{font-size:clamp(28px,8vh,64px);line-height:1;color:#e3c17b;text-shadow:0 3px 12px #000;border:1px solid #c5a367;border-radius:50%;width:1.55em;height:1.55em;display:grid;place-items:center;background:radial-gradient(#655333,#20251f);box-shadow:0 0 0 4px #b69a6233}.menuEyebrow{font:10px Georgia;letter-spacing:3px;color:#e0c58e}#menu h1{font-size:clamp(27px,8vw,52px);line-height:1.04;max-width:340px;letter-spacing:1px;color:#f5dba0;text-shadow:0 2px #6d4b28,0 5px 15px #000}#menu h1 span{font-size:.65em;color:#c49c59}.menuRule{display:flex;align-items:center;gap:12px;color:#d7b573;width:min(250px,75vw);font-size:10px}.menuRule:before,.menuRule:after{content:"";height:1px;background:linear-gradient(90deg,transparent,#d7b573);flex:1}.menuRule:after{transform:rotate(180deg)}#menu .menuVersion{font:11px Georgia;letter-spacing:2px;color:#d4bd90;margin-bottom:5px}#menu button{width:min(310px,83vw);min-height:42px;padding:10px 12px;background:linear-gradient(#494438,#252a24);border:1px solid #b39458;border-radius:3px;box-shadow:inset 0 0 0 2px #161b18,inset 0 2px 0 #e4c48733,0 4px 9px #0006;color:#f5e3b8;font-size:16px;letter-spacing:.4px}#menu button[hidden]{display:none}#menu button:active{background:#77603b;transform:translateY(1px)}#menu button[onclick="newGame()"]{background:linear-gradient(#846338,#493822);border-color:#e1bd77}#menu #updateButton{font-size:13px;color:#d4c6a9;min-height:36px}#menu #saveStatus{min-height:12px;font-size:11px;color:#d0c3a5}@media(max-height:500px){#menu{gap:3px;padding:8px}.menuCrest{font-size:24px}#menu h1{font-size:28px}#menu button{min-height:30px;padding:5px}.menuEyebrow{font-size:8px}}#menu:before{background:linear-gradient(180deg,#10161422,#10161455 30%,#101614c9 72%,#101614ed)}#menu:after{inset:8px;border:2px solid #bca16b88;box-shadow:inset 0 0 0 3px #201b18aa}#menu h1{color:#ffe2a0;text-shadow:0 1px #fff0bf,0 3px #94622d,0 5px #432b18,0 7px 18px #000;animation:menuIn .7s ease-out}#menu button{background:repeating-linear-gradient(3deg,#ffffff06 0 1px,transparent 1px 5px),linear-gradient(#63462e,#32251c);border:2px solid #bca16b;box-shadow:inset 0 0 0 2px #302318,inset 0 3px 4px #f1c47b44,0 4px 10px #0009;animation:menuIn .9s ease-out}#menu button[onclick="newGame()"]{background:linear-gradient(#9b713b,#4d321d)}.clouds{animation:drift 24s ease-in-out infinite alternate}.smoke{animation:smokeRise 4s ease-in-out infinite}.birds{animation:drift 12s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(45px)}}@keyframes smokeRise{to{transform:translate(8px,-15px);opacity:0}}@keyframes menuIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.clouds,.smoke,.birds,#menu h1,#menu button{animation:none}}#controlBar{z-index:7!important}#controlBar[hidden]{display:none!important}#groupDetail{display:none!important}#controlBar #clearGroup{width:43px!important;height:43px!important}#controlBar #clearGroup:disabled{opacity:.35}#controlBar>div:first-child{gap:2px!important}#controlBar button[id^=cg],#controlBar #clearGroup,#quickDelete{max-width:calc((100vw - 32px)/7)}#controlBar button[id^=cg],#quickDelete{width:43px!important;height:43px!important;position:relative;overflow:hidden;padding:0!important;background:#30372b;border:1px solid #a68b51}#controlBar .quickCount{position:absolute;right:1px;bottom:1px;background:#20261de8;color:#fff1cd;font-size:12px;padding:1px 3px;border-radius:2px}#controlBar .quickSprite{position:absolute;object-fit:contain;width:27px;height:34px;top:2px}#quickDelete{pointer-events:auto;color:#e17868}#quickDelete:disabled{opacity:.35}#bottom{display:none}#context{position:absolute;bottom:0;left:0;right:0;background:#24271ff5;border-top:2px solid #a68b51;padding:8px;z-index:6;max-height:46vh;overflow:auto}#context[hidden]{display:none}#context button{padding:5px;font-size:12px}.bigBuildings{display:flex;flex-wrap:wrap;gap:4px}.bigBuildings .ctxcard{overflow:hidden;box-sizing:border-box;height:88px;min-height:88px;white-space:nowrap;font-size:12px}.buildCost{font-size:10px;white-space:nowrap}#siteActions{position:absolute;z-index:8;display:flex;gap:8px;transform:translate(-50%,-100%)}#siteActions[hidden]{display:none}#siteActions button{width:34px;height:34px;padding:0;border-radius:50%;font-size:23px;line-height:30px;color:white}#siteOK{background:#306b35;border-color:#b3df99}#siteCancel{background:#963e35;border-color:#e4a397}#siteOK:disabled{opacity:.35}.ctxportrait{display:inline-flex;box-sizing:border-box;width:48px;height:48px;flex:0 0 48px;align-items:center;justify-content:center;border:1px solid #a68b51;border-radius:4px;background:#454b34;overflow:hidden}.ctxportrait img{width:90%;height:90%;object-fit:contain;display:block}.ctxcard .ctxportrait{display:flex;width:100%;height:44px;border:0;background:transparent;margin:0 auto}.ctxcard .ctxportrait img{width:90%;height:90%;margin:0} .ctxrow{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.ctxcard{width:76px;min-height:75px;vertical-align:top}.ctxcard img{display:block;width:40px;height:44px;object-fit:contain;margin:auto}.ctxcard:disabled{filter:grayscale(1);opacity:.55}.ctxhp{height:6px;background:#41483a;flex:1}.ctxhp i{display:block;height:100%;background:#75a44e}#upgradeDialog{background:#24271f;color:#eee3c5;border:2px solid #a68b51;max-width:90vw}#upgradeDialog::backdrop{background:#0008} #controlBar button[id^=cg],#controlBar #clearGroup,#quickDelete,#formationButton{max-width:calc((100vw - 42px)/8)} #mannequinButton{position:absolute;top:75px;left:96px;z-index:6;width:40px;height:40px;padding:3px;font-size:22px}#mannequinButton[hidden]{display:none}#devButton{left:140px}  .ctxHeader{position:relative;padding-right:36px;min-height:34px}.ctxHeader .ctxClose{position:absolute;right:0;top:0;margin:0!important}.ctxHeader b{flex:1;min-width:80px;overflow-wrap:anywhere}.bigBuildings{display:grid!important;grid-auto-flow:column;grid-template-rows:repeat(2,88px);grid-auto-columns:94px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;max-width:100%;gap:4px}.bigBuildings .ctxcard{width:94px;margin:0}.workerSlot{width:56px;height:56px;padding:2px!important;flex:0 0 56px}.workerSlot .ctxportrait{width:48px;height:48px}.workerSlot.vacant img{filter:grayscale(1) brightness(.65);opacity:.65}  .econHeading{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #a68b5166;padding:6px 0;margin-top:4px}.econSlots{display:grid;gap:4px;width:100%}.econSlot{display:flex;flex-direction:column;align-items:center;min-width:0;gap:3px}.econSlot .workerSlot{display:flex;align-items:center;justify-content:center;flex:none;border:1px solid #a68b51;border-radius:4px;background:#414735}.econSlot button{width:100%;padding:5px 1px;margin:0;font-size:11px;white-space:nowrap}.econAssign{color:#a8ce78;border-color:#83ac52}.econRelease{color:#e58a80;border-color:#bd6960}.econSlot select{width:100%;min-width:0;font-size:10px}.econAll{display:block;margin:6px auto;padding:5px 10px}.econModes{display:flex;gap:3px}.econModes button{flex:1;min-width:0;padding:5px 1px;font-size:11px;margin:0}dialog,#menu button,#menu:after,#context,#dev,#loadingOverlay>div{border-radius:12px}dialog button,#context button,#dev button{border-radius:8px}.updateSection{border:1px solid #806b45;border-radius:12px;padding:12px;margin:10px 0;background:#30291f}.updateSection h3{display:flex;align-items:center;gap:10px;color:#e5ca86;margin:0 0 10px}.updateSection p{margin:6px 0;line-height:1.4}.updateSection svg{width:26px;height:26px;flex-shrink:0}#battleLaunch{touch-action:manipulation;animation:none!important;position:relative;z-index:1;width:100%!important}#gameChoices:has(#battleLaunch){max-height:70vh!important;touch-action:pan-y}#battleLaunch:disabled{opacity:.5}</style><style>[hidden]{display:none!important}#devPanel,#battlePanel{display:grid;gap:8px;width:min(90vw,340px)}#battlePanel input,#battlePanel select{max-width:100%;font-size:16px}</style></head><body><main id="menu"><div class="menuCrest" style="color:#e44b45">♜</div><div class="menuEyebrow">EMPIRE &amp; CONQUÊTE</div><h1>Empire <span>&amp;</span> Conquête</h1><div class="menuVersion">VERSION 1.0.2</div><button id="start">Nouvelle partie</button><button id="developer">Mode développeur</button><button id="updateButton">Rechercher une mise à jour</button><small id="saveStatus">Interface en cours de raccordement</small><div id="devPanel" hidden><h2>Mode développeur</h2><button id="moveTest" disabled>Test déplacement</button><button id="combatTest">Test combat</button><button id="buildTest" disabled>Test bâtiment</button><button id="devBack">Retour</button></div><div id="battlePanel" hidden><h2>Test combat</h2><label>Catégorie <select id="battleType"><option value="soldat">Soldats</option><option value="archer">Archers</option><option value="mixte">Mixte</option></select></label><label>Unités par clan <input id="battleCount" type="number" min="1" max="5000" value="1000"></label><div><button data-count="500">500</button><button data-count="1000">1000</button><button data-count="2000">2000</button></div><label>Clans <select id="battleClans"><option>2</option><option>3</option><option>4</option></select></label><button id="battleStart">Valider</button><button id="battleBack">Retour</button></div></main><section id="game" hidden><canvas id="field"></canvas><div id="top"></div><button id="manualPause">Ⅱ</button><button id="back" style="position:absolute;top:75px;left:8px">←</button></section><dialog id="resumeDialog"><p>Reprendre la partie ?</p><button id="resumeYes">Oui</button></dialog><script>(() => {
+  // src/core/kernel.js
+  var Kernel = class {
+    #engines = /* @__PURE__ */ new Map();
+    #listeners = /* @__PURE__ */ new Map();
+    #nextId = 1;
+    #acc = 0;
+    time = 0;
+    speed = 1;
+    paused = false;
+    constructor({ step = 0.05, analysis = null } = {}) {
+      if (!Number.isFinite(step) || step <= 0) throw Error("Invalid step");
+      this.step = step;
+      this.analysis = analysis;
+    }
+    id() {
+      return this.#nextId++;
+    }
+    register(name, engine) {
+      if (this.#engines.has(name)) throw Error("Duplicate engine: " + name);
+      this.#engines.set(name, engine);
+    }
+    on(topic, fn) {
+      let set = this.#listeners.get(topic);
+      if (!set) this.#listeners.set(topic, set = /* @__PURE__ */ new Set());
+      set.add(fn);
+      return () => set.delete(fn);
+    }
+    emit(topic, payload) {
+      for (const fn of [...this.#listeners.get(topic) || []]) fn(payload);
+    }
+    advance(seconds) {
+      var _a;
+      if (!Number.isFinite(seconds) || seconds < 0 || !Number.isFinite(this.speed) || this.speed < 0) throw Error("Invalid time");
+      if (this.paused) return;
+      this.#acc += seconds * this.speed;
+      while (this.#acc + 1e-10 >= this.step) {
+        this.#acc -= this.step;
+        this.time += this.step;
+        for (const [name, e] of this.#engines) {
+          if (((_a = e.isActive) == null ? void 0 : _a.call(e, this.time)) === false) continue;
+          const run = () => {
+            var _a2;
+            return (_a2 = e.step) == null ? void 0 : _a2.call(e, this.step, this.time);
+          };
+          if (this.analysis) this.analysis.measure(name, "step", run);
+          else run();
+        }
+      }
+    }
+    close() {
+      var _a;
+      for (const e of this.#engines.values()) (_a = e.close) == null ? void 0 : _a.call(e);
+      this.#engines.clear();
+      this.#listeners.clear();
+      this.#acc = 0;
+    }
+  };
+
+  // src/engines/analysis.js
+  var Analysis = class {
+    #stats = /* @__PURE__ */ new Map();
+    #anomalies = /* @__PURE__ */ new Map();
+    constructor({ level = "standard", clock = () => performance.now() } = {}) {
+      this.clock = clock;
+      this.setLevel(level);
+    }
+    setLevel(level) {
+      if (!["off", "standard", "deep"].includes(level)) throw Error("Invalid analysis level");
+      this.level = level;
+    }
+    count(engine, operation, n = 1) {
+      if (this.level === "off") return;
+      const key = JSON.stringify([engine, operation]);
+      const s = this.#stats.get(key) || { engine, operation, count: 0, ms: 0, maxMs: 0 };
+      s.count += n;
+      this.#stats.set(key, s);
+    }
+    measure(engine, operation, fn) {
+      if (this.level === "off" || this.level === "standard" && operation !== "step") return fn();
+      const start = this.clock();
+      try {
+        return fn();
+      } finally {
+        const ms = this.clock() - start;
+        this.count(engine, operation);
+        const s = this.#stats.get(JSON.stringify([engine, operation]));
+        s.ms += ms;
+        s.maxMs = Math.max(s.maxMs, ms);
+      }
+    }
+    anomaly(engine, code, context = {}) {
+      if (this.level === "off") return;
+      const key = JSON.stringify([engine, code]);
+      const a = this.#anomalies.get(key) || { engine, code, count: 0 };
+      a.count++;
+      a.context = structuredClone(context);
+      this.#anomalies.set(key, a);
+    }
+    report(context = {}) {
+      return structuredClone({ schema: 1, version: "1.0.0", level: this.level, context, metrics: [...this.#stats.values()], anomalies: [...this.#anomalies.values()] });
+    }
+  };
+
+  // src/engines/functional.js
+  var freeze = (o) => {
+    if (o && typeof o === "object" && !Object.isFrozen(o)) {
+      Object.freeze(o);
+      for (const v of Object.values(o)) freeze(v);
+    }
+    return o;
+  };
+  var Functional = class {
+    #types = /* @__PURE__ */ new Map();
+    #ages = /* @__PURE__ */ new Map();
+    #upgrades = /* @__PURE__ */ new Map();
+    constructor(types2) {
+      for (const [id, definition] of Object.entries(types2)) {
+        if (!id || !definition.kind) throw Error("Invalid type " + id);
+        this.#types.set(id, freeze(structuredClone(definition)));
+      }
+    }
+    type(id) {
+      const t = this.#types.get(id);
+      if (!t) throw Error("Unknown type " + id);
+      return t;
+    }
+    allows(id, action) {
+      var _a;
+      return ((_a = this.type(id).actions) == null ? void 0 : _a.includes(action)) ?? false;
+    }
+    age(clan) {
+      return this.#ages.get(clan) ?? 1;
+    }
+    setAge(clan, age) {
+      if (!Number.isInteger(age) || age < 1) throw Error("Invalid age");
+      this.#ages.set(clan, age);
+    }
+    effective(id, clan) {
+      var _a;
+      return ((_a = this.#upgrades.get(clan)) == null ? void 0 : _a.get(id)) ?? this.type(id);
+    }
+    setEffective(clan, id, patch) {
+      const base = this.type(id);
+      let m = this.#upgrades.get(clan);
+      if (!m) this.#upgrades.set(clan, m = /* @__PURE__ */ new Map());
+      m.set(id, freeze({ ...base, ...structuredClone(patch) }));
+    }
+  };
+
+  // src/engines/design.js
+  var Design = class {
+    #models = /* @__PURE__ */ new Map();
+    #sealed = false;
+    register(type, model) {
+      if (this.#sealed || this.#models.has(type)) throw Error("Design registry locked or duplicate");
+      if (!model.states || !model.anchor) throw Error("Invalid design " + type);
+      this.#models.set(type, model);
+    }
+    prepare(required) {
+      for (const id of required) if (!this.#models.has(id)) throw Error("Missing design " + id);
+      this.#sealed = true;
+    }
+    model(type) {
+      const model = this.#models.get(type);
+      if (!model) throw Error("Missing design " + type);
+      return model;
+    }
+    frame(type, state, orientation, elapsed) {
+      var _a;
+      const model = this.model(type);
+      const animation = (_a = model.states[state]) == null ? void 0 : _a[orientation];
+      if (!animation || !animation.frames.length || !(animation.duration > 0)) throw Error("Missing animation");
+      const index = Math.floor(Math.max(0, elapsed) / animation.duration * animation.frames.length);
+      return animation.frames[animation.loop ? index % animation.frames.length : Math.min(index, animation.frames.length - 1)];
+    }
+  };
+
+  // src/engines/map.js
+  var MapGeneration = class {
+    generate({ width, height, seed = 42, water = 0 }) {
+      if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1 || width * height > 4e6) throw Error("Invalid map dimensions");
+      let state = seed >>> 0;
+      const random = () => {
+        state = Math.imul(state, 1664525) + 1013904223 >>> 0;
+        return state / 4294967296;
+      };
+      const tiles = Array.from({ length: width * height }, (_, i) => ({ x: i % width, y: Math.floor(i / width), altitude: 0, terrain: random() < water ? "water" : "grass", resource: null, slope: 0, depth: 0 }));
+      return { width, height, seed, tiles };
+    }
+  };
+
+  // src/engines/graphics.js
+  var Graphics = class {
+    #cache = /* @__PURE__ */ new Map();
+    #dirty = /* @__PURE__ */ new Set();
+    constructor({ sectorSize = 16, buildSector, drawSector }) {
+      this.sectorSize = sectorSize;
+      this.buildSector = buildSector;
+      this.drawSector = drawSector;
+    }
+    invalidate(x, y) {
+      this.#dirty.add(Math.floor(x / this.sectorSize) + ":" + Math.floor(y / this.sectorSize));
+    }
+    render(bounds) {
+      const n = this.sectorSize;
+      for (let y = Math.floor(bounds.top / n); y <= Math.floor(bounds.bottom / n); y++) for (let x = Math.floor(bounds.left / n); x <= Math.floor(bounds.right / n); x++) {
+        const key = x + ":" + y;
+        if (!this.#cache.has(key) || this.#dirty.has(key)) {
+          this.#cache.set(key, this.buildSector(x, y));
+          this.#dirty.delete(key);
+        }
+        this.drawSector(this.#cache.get(key), x, y);
+      }
+    }
+    clear() {
+      this.#cache.clear();
+      this.#dirty.clear();
+    }
+    get cacheSize() {
+      return this.#cache.size;
+    }
+  };
+
+  // src/engines/session.js
+  var Session = class {
+    #current = null;
+    #hiddenAt = null;
+    #resumeRequired = false;
+    constructor({ createWorld: createWorld2, disposeWorld = (w) => w.kernel.close(), notify = () => {
+    }, save = null, restore = null }) {
+      Object.assign(this, { createWorld: createWorld2, disposeWorld, notify, save, restore });
+    }
+    start(config) {
+      if (this.#current) throw Error("Session already active");
+      const world2 = this.createWorld(structuredClone(config));
+      this.#current = { config: structuredClone(config), world: world2, status: "running" };
+      this.#hiddenAt = null;
+      this.#resumeRequired = false;
+      return world2;
+    }
+    pause() {
+      var _a;
+      if (((_a = this.#current) == null ? void 0 : _a.status) === "running") {
+        this.#current.world.kernel.paused = true;
+        this.#current.status = "paused";
+        this.notify("paused");
+      }
+    }
+    resume() {
+      var _a;
+      if (((_a = this.#current) == null ? void 0 : _a.status) === "paused") {
+        this.#current.world.kernel.paused = false;
+        this.#current.status = "running";
+        this.#resumeRequired = false;
+        this.notify("resumed");
+      }
+    }
+    visibility(hidden, now = Date.now()) {
+      if (!this.#current) return;
+      if (hidden) {
+        this.#hiddenAt ??= now;
+        return;
+      }
+      this.checkBackground(now);
+      this.#hiddenAt = null;
+      if (this.#resumeRequired) this.notify("resume-required");
+    }
+    checkBackground(now = Date.now()) {
+      if (this.#hiddenAt !== null && now - this.#hiddenAt >= 12e4 && this.status === "running") {
+        this.pause();
+        this.#resumeRequired = true;
+      }
+    }
+    advance(seconds, now = Date.now()) {
+      var _a;
+      this.checkBackground(now);
+      if (this.#hiddenAt !== null) return;
+      (_a = this.#current) == null ? void 0 : _a.world.kernel.advance(seconds);
+    }
+    setSpeed(speed) {
+      if (!this.#current || !Number.isFinite(speed) || speed <= 0) return false;
+      this.#current.world.kernel.speed = speed;
+      return true;
+    }
+    async saveCurrent() {
+      if (!this.#current || !this.save) return false;
+      await this.save(this.#current.world, this.#current.config);
+      return true;
+    }
+    end() {
+      if (!this.#current) return;
+      this.#current.world.kernel.paused = true;
+      this.disposeWorld(this.#current.world);
+      this.#current = null;
+      this.#hiddenAt = null;
+      this.#resumeRequired = false;
+    }
+    get status() {
+      var _a;
+      return ((_a = this.#current) == null ? void 0 : _a.status) ?? "idle";
+    }
+    get resumeRequired() {
+      return this.#resumeRequired;
+    }
+  };
+
+  // src/engines/movement.js
+  var Movement = class {
+    #units = /* @__PURE__ */ new Map();
+    #orders = /* @__PURE__ */ new Map();
+    #cells = /* @__PURE__ */ new Map();
+    constructor({ route, emit = () => {
+    }, passable = () => true, radius = 0.25 }) {
+      Object.assign(this, { route, emit, passable, radius });
+    }
+    #key(x, y) {
+      return Math.floor(x) + ":" + Math.floor(y);
+    }
+    #index(id, u) {
+      const k = this.#key(u.x, u.y);
+      if (u.cell === k) return;
+      if (u.cell !== void 0) {
+        const old = this.#cells.get(u.cell);
+        old == null ? void 0 : old.delete(id);
+        if (!(old == null ? void 0 : old.size)) this.#cells.delete(u.cell);
+      }
+      if (!this.#cells.has(k)) this.#cells.set(k, /* @__PURE__ */ new Set());
+      this.#cells.get(k).add(id);
+      u.cell = k;
+    }
+    add(id, position, speed) {
+      if (this.#units.has(id) || !Number.isFinite(speed) || speed <= 0) throw Error("Invalid unit");
+      const u = { ...position, speed };
+      this.#units.set(id, u);
+      this.#index(id, u);
+    }
+    position(id) {
+      const u = this.#units.get(id);
+      return u ? { x: u.x, y: u.y } : null;
+    }
+    remove(id) {
+      this.#orders.delete(id);
+      const u = this.#units.get(id);
+      if (u) {
+        const c = this.#cells.get(u.cell);
+        c == null ? void 0 : c.delete(id);
+        if (!(c == null ? void 0 : c.size)) this.#cells.delete(u.cell);
+      }
+      this.#units.delete(id);
+    }
+    order(id, target, { speed, orientation } = {}) {
+      const u = this.#units.get(id);
+      if (!u) return false;
+      const path = this.route(this.position(id), target, id);
+      if (!Array.isArray(path)) return false;
+      this.#orders.set(id, { path: path.map((p) => ({ ...p })), speed: Math.min(u.speed, speed ?? u.speed), orientation, blocked: 0, ghost: false });
+      return true;
+    }
+    groupOrder(ids, target, { orientation = 0, isRanged = () => false } = {}) {
+      const members = [...new Set(ids)].filter((id) => this.#units.has(id)).sort((a, b) => Number(isRanged(a)) - Number(isRanged(b)));
+      if (!members.length) return 0;
+      const speed = Math.min(...members.map((id) => this.#units.get(id).speed)), cols = Math.ceil(Math.sqrt(members.length)), rows = Math.ceil(members.length / cols);
+      let count = 0;
+      members.forEach((id, i) => {
+        const x = (i % cols - (cols - 1) / 2) * 0.9, y = ((rows - 1) / 2 - Math.floor(i / cols)) * 0.9;
+        const p = { x: target.x + x * Math.cos(orientation) + y * Math.sin(orientation), y: target.y - x * Math.sin(orientation) + y * Math.cos(orientation) };
+        if (this.order(id, p, { speed, orientation })) count++;
+      });
+      return count;
+    }
+    #occupied(id, x, y) {
+      const n = Math.ceil(this.radius * 2);
+      for (let a = Math.floor(x) - n; a <= Math.floor(x) + n; a++) for (let b = Math.floor(y) - n; b <= Math.floor(y) + n; b++) for (const other of this.#cells.get(a + ":" + b) ?? []) {
+        if (other === id) continue;
+        const u = this.#units.get(other);
+        if (Math.hypot(u.x - x, u.y - y) < this.radius * 2 - 1e-9) return true;
+      }
+      return false;
+    }
+    stop(id) {
+      this.#orders.delete(id);
+    }
+    nearby(p, r) {
+      const ids = [];
+      for (let x = Math.floor(p.x - r); x <= Math.floor(p.x + r); x++) for (let y = Math.floor(p.y - r); y <= Math.floor(p.y + r); y++) for (const id of this.#cells.get(x + ":" + y) ?? []) {
+        const u = this.#units.get(id);
+        if ((u.x - p.x) ** 2 + (u.y - p.y) ** 2 <= r * r) ids.push(id);
+      }
+      return ids;
+    }
+    isActive() {
+      return this.#orders.size > 0;
+    }
+    step(dt) {
+      for (const [id, o] of this.#orders) {
+        const u = this.#units.get(id);
+        let budget = o.speed * dt, blocked = false;
+        while (o.path.length && budget > 0) {
+          const p = o.path[0], dx = p.x - u.x, dy = p.y - u.y, d = Math.hypot(dx, dy), n = Math.min(d, budget, 0.2), x = d ? u.x + dx / d * n : p.x, y = d ? u.y + dy / d * n : p.y;
+          if (!this.passable(x, y, id)) {
+            blocked = true;
+            break;
+          }
+          if (!o.ghost && this.#occupied(id, x, y)) {
+            blocked = true;
+            o.blocked += dt;
+            if (o.blocked >= 1) o.ghost = true;
+            break;
+          }
+          u.x = x;
+          u.y = y;
+          this.#index(id, u);
+          budget -= n;
+          if (d <= n + 1e-9) o.path.shift();
+        }
+        if (!blocked) o.blocked = 0;
+        this.emit("movement.position", { id, ...this.position(id) });
+        if (!o.path.length) {
+          if (this.#occupied(id, u.x, u.y)) {
+            this.emit("movement.blocked", { id });
+            continue;
+          }
+          this.#orders.delete(id);
+          this.emit("movement.arrived", { id, orientation: o.orientation });
+        }
+      }
+    }
+  };
+
+  // src/engines/commands.js
+  var Commands = class {
+    #handlers = /* @__PURE__ */ new Map();
+    constructor({ authorize }) {
+      this.authorize = authorize;
+    }
+    register(action, handler) {
+      if (this.#handlers.has(action)) throw Error("Duplicate action");
+      this.#handlers.set(action, handler);
+    }
+    submit(order) {
+      const handler = this.#handlers.get(order.action);
+      if (!handler || !this.authorize(order)) return { accepted: false };
+      return { accepted: true, result: handler(structuredClone(order)) };
+    }
+  };
+
+  // src/engines/interface.js
+  var Interface = class {
+    #selection = /* @__PURE__ */ new Set();
+    #groups = /* @__PURE__ */ new Map();
+    constructor({ inspect, submit, changed = () => {
+    } }) {
+      this.inspect = inspect;
+      this.submit = submit;
+      this.changed = changed;
+    }
+    select(ids, { append = false } = {}) {
+      if (!append) this.#selection.clear();
+      for (const id of ids) if (this.inspect(id)) this.#selection.add(id);
+      this.changed(this.selection());
+    }
+    selection() {
+      return [...this.#selection];
+    }
+    remove(id) {
+      this.#selection.delete(id);
+      for (const g of this.#groups.values()) g.delete(id);
+      this.changed(this.selection());
+    }
+    saveGroup(slot) {
+      this.#groups.set(slot, new Set(this.#selection));
+    }
+    recallGroup(slot) {
+      this.select(this.#groups.get(slot) ?? []);
+    }
+    action(actor, action, target) {
+      return this.submit({ actor, action, ids: this.selection(), target });
+    }
+  };
+
+  // src/engines/combat.js
+  var Combat = class {
+    #fighters = /* @__PURE__ */ new Map();
+    #projectiles = [];
+    #time = 0;
+    constructor({ position, nearby, hostile, move, damage, stats, halt = () => {
+    }, resume = () => {
+    }, reachable = () => true }) {
+      Object.assign(this, { position, nearby, hostile, move, damage, stats, halt, resume, reachable });
+    }
+    add(id) {
+      this.#fighters.set(id, { target: null, next: 0, scan: 0, pursuit: null, engaged: false });
+    }
+    remove(id) {
+      this.#fighters.delete(id);
+    }
+    clearTarget(id) {
+      const f = this.#fighters.get(id);
+      if (f) {
+        f.target = null;
+        f.pursuit = null;
+        f.engaged = false;
+        f.scan = this.#time + 0.25;
+      }
+    }
+    isActive() {
+      return this.#fighters.size > 0 || this.#projectiles.length > 0;
+    }
+    step(dt, time) {
+      this.#time = time ?? this.#time + dt;
+      const pending = [];
+      for (const p of this.#projectiles) {
+        if (p.due <= this.#time) {
+          if (this.position(p.target)) this.damage(p.source, p.target, p.damage);
+        } else pending.push(p);
+      }
+      this.#projectiles = pending;
+      for (const [id, f] of this.#fighters) {
+        const p = this.position(id), s = this.stats(id);
+        if (!p || !s) continue;
+        const valid = (t) => t != null && this.position(t) && this.hostile(id, t) && this.reachable(id, t);
+        if (!valid(f.target)) {
+          if (f.target != null) {
+            f.scan = 0;
+            f.pursuit = null;
+          }
+          f.target = null;
+          if (this.#time < f.scan) continue;
+          let best = null, d = Infinity;
+          for (const t of this.nearby(p, s.detect)) {
+            if (!valid(t)) continue;
+            const q2 = this.position(t), n = Math.hypot(q2.x - p.x, q2.y - p.y);
+            if (n <= s.detect && n < d) {
+              best = t;
+              d = n;
+            }
+          }
+          f.target = best;
+          f.scan = this.#time + (s.scanInterval ?? 0.25);
+          if (best == null && f.engaged) {
+            f.engaged = false;
+            this.resume(id);
+          }
+        }
+        if (f.target == null) continue;
+        f.engaged = true;
+        const q = this.position(f.target), distance = Math.hypot(q.x - p.x, q.y - p.y);
+        if (distance > s.range) {
+          if (!f.pursuit || Math.hypot(q.x - f.pursuit.x, q.y - f.pursuit.y) > 0.25) {
+            this.move(id, f.target);
+            f.pursuit = { ...q };
+          }
+          continue;
+        }
+        if (f.pursuit) {
+          f.pursuit = null;
+        }
+        this.halt(id);
+        if (this.#time >= f.next) {
+          f.next = this.#time + s.interval;
+          if (s.projectileSpeed > 0) this.#projectiles.push({ source: id, target: f.target, damage: s.damage, due: this.#time + distance / s.projectileSpeed });
+          else this.damage(id, f.target, s.damage);
+        }
+      }
+    }
+  };
+
+  // src/engines/economy.js
+  var Economy = class _Economy {
+    #stocks = /* @__PURE__ */ new Map();
+    #transactions = /* @__PURE__ */ new Set();
+    #reservations = /* @__PURE__ */ new Map();
+    initialize(clan, stock = {}) {
+      if (this.#stocks.has(clan) || Object.values(stock).some((v) => !Number.isFinite(v) || v < 0)) throw Error("Invalid clan stock");
+      this.#stocks.set(clan, { ...stock });
+    }
+    stock(clan) {
+      return { ...this.#stocks.get(clan) };
+    }
+    reserved(clan) {
+      const result = {};
+      for (const r of this.#reservations.values()) if (r.clan === clan) for (const [k, v] of Object.entries(r.cost)) result[k] = (result[k] ?? 0) + v;
+      return result;
+    }
+    available(clan) {
+      const s = this.stock(clan);
+      for (const [k, v] of Object.entries(this.reserved(clan))) s[k] = (s[k] ?? 0) - v;
+      return s;
+    }
+    transact(id, clan, delta) {
+      if (this.#transactions.has(id) || this.#reservations.has(id)) return false;
+      const s = this.#stocks.get(clan);
+      if (!s) throw Error("Unknown clan");
+      const available = this.available(clan);
+      for (const [k, v] of Object.entries(delta)) if (!Number.isFinite(v) || (available[k] ?? 0) + v < 0) return false;
+      for (const [k, v] of Object.entries(delta)) s[k] = (s[k] ?? 0) + v;
+      this.#transactions.add(id);
+      return true;
+    }
+    reserve(id, clan, cost) {
+      if (this.#transactions.has(id) || this.#reservations.has(id) || !this.#stocks.has(clan)) return false;
+      const a = this.available(clan);
+      if (Object.entries(cost).some(([k, v]) => !Number.isFinite(v) || v < 0 || v > (a[k] ?? 0))) return false;
+      this.#reservations.set(id, { clan, cost: { ...cost } });
+      return true;
+    }
+    commit(id) {
+      const r = this.#reservations.get(id);
+      if (!r) return false;
+      const s = this.#stocks.get(r.clan);
+      for (const [k, v] of Object.entries(r.cost)) s[k] -= v;
+      this.#reservations.delete(id);
+      this.#transactions.add(id);
+      return true;
+    }
+    cancel(id) {
+      if (!this.#reservations.delete(id)) return false;
+      this.#transactions.add(id);
+      return true;
+    }
+    snapshot() {
+      return structuredClone({ stocks: [...this.#stocks], transactions: [...this.#transactions], reservations: [...this.#reservations] });
+    }
+    restore(snapshot) {
+      const s = structuredClone(snapshot);
+      const candidate = new _Economy();
+      for (const [clan, stock] of s.stocks) candidate.initialize(clan, stock);
+      candidate.#transactions = new Set(s.transactions);
+      for (const [id, r] of s.reservations) if (!candidate.reserve(id, r.clan, r.cost)) throw Error("Invalid reservation");
+      this.#stocks = candidate.#stocks;
+      this.#transactions = candidate.#transactions;
+      this.#reservations = candidate.#reservations;
+    }
+  };
+
+  // src/engines/harvest.js
+  var Harvest = class {
+    #sources = /* @__PURE__ */ new Map();
+    #jobs = /* @__PURE__ */ new Map();
+    #deadlines = /* @__PURE__ */ new Map();
+    #time = 0;
+    constructor({ deposit, accessible, nearest = () => null, changed = () => {
+    } }) {
+      Object.assign(this, { deposit, accessible, nearest, changed });
+    }
+    addSource(id, kind, capacity, options = {}) {
+      if (!Number.isFinite(capacity) || capacity < 0 || this.#sources.has(id)) throw Error("Invalid source");
+      const regeneration = options.regeneration ?? (["wood", "food", "arbre", "baies"].includes(kind) && capacity === 1e3 ? 180 : 0);
+      this.#sources.set(id, { kind, remaining: capacity, capacity, regeneration });
+    }
+    remaining(id) {
+      var _a;
+      return ((_a = this.#sources.get(id)) == null ? void 0 : _a.remaining) ?? 0;
+    }
+    assign(worker, source, rate) {
+      const s = this.#sources.get(source);
+      if (!s || !Number.isFinite(rate) || rate <= 0) return false;
+      this.#jobs.set(worker, { source, kind: s.kind, rate, retry: 0 });
+      return true;
+    }
+    stop(worker) {
+      this.#jobs.delete(worker);
+    }
+    isActive() {
+      return this.#jobs.size > 0 || this.#deadlines.size > 0;
+    }
+    step(dt, time) {
+      this.#time = time ?? this.#time + dt;
+      for (const [id, due] of this.#deadlines) if (due <= this.#time) {
+        const s = this.#sources.get(id);
+        s.remaining = s.capacity;
+        this.#deadlines.delete(id);
+        this.changed(id, s.remaining);
+      }
+      for (const [worker, j] of this.#jobs) {
+        let s = this.#sources.get(j.source);
+        if (!s || s.remaining <= 0) {
+          if (j.retry > this.#time) continue;
+          const next = this.nearest(worker, j.kind, j.source);
+          const candidate = this.#sources.get(next);
+          if (!candidate || candidate.kind !== j.kind || candidate.remaining <= 0) {
+            this.#jobs.delete(worker);
+            continue;
+          }
+          j.source = next;
+          s = candidate;
+        }
+        if (!this.accessible(worker, j.source)) continue;
+        const amount = Math.min(s.remaining, j.rate * dt);
+        if (amount > 0 && this.deposit(worker, s.kind, amount)) {
+          s.remaining = Math.max(0, s.remaining - amount);
+          this.changed(j.source, s.remaining);
+          if (s.remaining === 0) {
+            if (s.regeneration > 0) this.#deadlines.set(j.source, this.#time + s.regeneration);
+            const next = this.nearest(worker, j.kind, j.source), candidate = this.#sources.get(next);
+            if (candidate && candidate.kind === j.kind && candidate.remaining > 0) {
+              j.source = next;
+              j.retry = 0;
+            } else this.#jobs.delete(worker);
+          }
+        }
+      }
+    }
+  };
+
+  // src/engines/construction.js
+  var Construction = class {
+    #sites = /* @__PURE__ */ new Map();
+    #workers = /* @__PURE__ */ new Map();
+    #queue = [];
+    constructor({ reserve, complete, progress = () => {
+    }, accessible, refund = () => false }) {
+      Object.assign(this, { reserve, complete, progress, accessible, refund });
+    }
+    enqueue(id, clan, type, position, definition) {
+      if (this.#sites.has(id) || !(definition.duration > 0) || !this.reserve(id, clan, definition.cost, position)) return false;
+      this.#sites.set(id, { id, clan, type, position: { ...position }, cost: { ...definition.cost }, duration: definition.duration, work: 0 });
+      this.#queue.push(id);
+      return true;
+    }
+    assign(worker, id, { followQueue = false } = {}) {
+      if (!this.#sites.has(id)) return false;
+      this.#workers.set(worker, { id, followQueue });
+      return true;
+    }
+    stop(worker) {
+      this.#workers.delete(worker);
+    }
+    isActive() {
+      return this.#workers.size > 0;
+    }
+    inspect(id) {
+      const s = this.#sites.get(id);
+      return s ? structuredClone(s) : null;
+    }
+    #release(id) {
+      this.#sites.delete(id);
+      this.#queue = this.#queue.filter((v) => v !== id);
+      for (const [w, j] of this.#workers) if (j.id === id) {
+        const next = this.#queue[0];
+        if (j.followQueue && next !== void 0) j.id = next;
+        else this.#workers.delete(w);
+      }
+    }
+    cancel(id) {
+      const s = this.#sites.get(id);
+      if (!s) return false;
+      const fraction = 1 - s.work / s.duration;
+      const amount = Object.fromEntries(Object.entries(s.cost).map(([k, v]) => [k, v * fraction]));
+      if (!this.refund(structuredClone(s), amount)) return false;
+      this.#release(id);
+      return true;
+    }
+    step(dt) {
+      const counts = /* @__PURE__ */ new Map();
+      for (const [worker, j] of this.#workers) {
+        if (this.accessible(worker, j.id)) counts.set(j.id, (counts.get(j.id) || 0) + 1);
+      }
+      for (const [id, n] of counts) {
+        const s = this.#sites.get(id);
+        if (!s) continue;
+        s.work = Math.min(s.duration, s.work + dt * n);
+        this.progress(id, s.work / s.duration);
+        if (s.work >= s.duration) {
+          this.complete(structuredClone(s));
+          this.#release(id);
+        }
+      }
+    }
+  };
+
+  // src/engines/recruitment.js
+  var Recruitment = class {
+    #queues = /* @__PURE__ */ new Map();
+    constructor({ reserve, finish, eligible }) {
+      Object.assign(this, { reserve, finish, eligible });
+    }
+    enqueue(building2, job) {
+      if (!Number.isFinite(job.duration) || job.duration < 0 || !this.eligible(building2, job) || !this.reserve(job)) return false;
+      let q = this.#queues.get(building2);
+      if (!q) this.#queues.set(building2, q = []);
+      q.push({ ...structuredClone(job), remaining: job.duration });
+      return true;
+    }
+    isActive() {
+      return this.#queues.size > 0;
+    }
+    step(dt) {
+      for (const [building2, q] of this.#queues) {
+        let budget = dt;
+        while (q.length) {
+          const job = q[0];
+          if (job.remaining > budget) {
+            job.remaining -= budget;
+            break;
+          }
+          budget -= job.remaining;
+          job.remaining = 0;
+          if (!this.finish(building2, job)) break;
+          q.shift();
+        }
+        if (!q.length) this.#queues.delete(building2);
+      }
+    }
+  };
+
+  // src/engines/ai.js
+  var AI = class {
+    #clans = /* @__PURE__ */ new Map();
+    constructor({ observe, decide, submit }) {
+      Object.assign(this, { observe, decide, submit });
+    }
+    configure(clan, { enabled = true, interval = 4 } = {}) {
+      if (!Number.isFinite(interval) || interval <= 0) throw Error("Invalid AI interval");
+      this.#clans.set(clan, { enabled, interval, next: 0 });
+    }
+    isActive() {
+      return [...this.#clans.values()].some((c) => c.enabled);
+    }
+    step(dt, time) {
+      for (const [clan, c] of this.#clans) {
+        if (!c.enabled || time < c.next) continue;
+        c.next = time + c.interval;
+        const view2 = this.observe(clan);
+        for (const order of this.decide(clan, view2) ?? []) this.submit({ ...order, actor: clan });
+      }
+    }
+  };
+
+  // src/content/types.js
+  var building = (width, height, hp, extra = {}) => ({ kind: "building", width, height, hp, ...extra });
+  var types = {
+    centre: building(3, 4, 1e3, { population: 10, actions: ["recruit"] }),
+    maison: building(1, 1, 250, { population: 5, cost: { wood: 50 }, duration: 15 }),
+    caserne: building(2, 3, 500, { cost: { wood: 200 }, duration: 60, actions: ["train"] }),
+    archerie: building(2, 3, 500, { cost: { wood: 200 }, duration: 60, actions: ["train"] }),
+    ferme: building(3, 3, 400, { cost: { wood: 150 }, duration: 40 }),
+    bucheron: building(2, 1, 350, { cost: { wood: 100 }, duration: 30 }),
+    entrepot: building(3, 4, 400, { cost: { wood: 150 }, duration: 40 }),
+    mur: building(1, 1, 150, { cost: { wood: 10 }, duration: 5 }),
+    porte: building(1, 2, 100, { cost: { wood: 50, stone: 50 }, duration: 30 }),
+    chemin: building(1, 1, 100, { cost: {}, duration: 1 }),
+    colon: { kind: "unit", hp: 100, actions: ["move", "gather", "build"] },
+    soldat: { kind: "unit", hp: 100, actions: ["move", "attack"] },
+    archer: { kind: "unit", hp: 60, actions: ["move", "attack"] },
+    mannequin: { kind: "unit", hp: 100, actions: [] },
+    arbre: { kind: "resource" },
+    baies: { kind: "resource", capacity: 1e3 },
+    pierre: { kind: "resource", capacity: 1e4 },
+    or: { kind: "resource", capacity: 1e4 }
+  };
+
+  // src/core/assemble.js
+  var engineNames = Object.freeze(["analysis", "functional", "design", "map", "graphics", "session", "movement", "commands", "interface", "combat", "economy", "harvest", "construction", "recruitment", "ai"]);
+  function assemble(adapters) {
+    const analysis = new Analysis(adapters.analysis);
+    const kernel = new Kernel({ analysis });
+    const engines = { analysis, functional: new Functional(types), design: new Design(), map: new MapGeneration(), graphics: new Graphics(adapters.graphics), session: new Session(adapters.session), movement: new Movement({ ...adapters.movement, emit: (topic, payload) => kernel.emit(topic, payload) }), commands: new Commands(adapters.commands), economy: new Economy() };
+    engines.interface = new Interface({ ...adapters.interface, submit: (order) => engines.commands.submit(order) });
+    engines.combat = new Combat({ ...adapters.combat, position: (id) => engines.movement.position(id) });
+    engines.harvest = new Harvest(adapters.harvest);
+    engines.construction = new Construction(adapters.construction);
+    engines.recruitment = new Recruitment(adapters.recruitment);
+    engines.ai = new AI({ ...adapters.ai, submit: (order) => engines.commands.submit(order) });
+    for (const name of engineNames) {
+      const engine = engines[name];
+      if (name === "harvest" && adapters.harvestEnabled === false) continue;
+      if (typeof engine.step === "function") kernel.register(name, engine);
+    }
+    return { kernel, engines: Object.freeze(engines) };
+  }
+
+  // src/core/entities.js
+  var Entities = class {
+    #records = /* @__PURE__ */ new Map();
+    constructor({ kernel, functional, movement, combat, interface: ui }) {
+      Object.assign(this, { kernel, functional, movement, combat, ui });
+    }
+    create({ type, clan, position, speed }) {
+      const definition = this.functional.effective(type, clan);
+      if (definition.kind !== "unit") throw Error("Unit required");
+      const id = this.kernel.id();
+      const record = { id, type, clan, hp: definition.hp };
+      this.movement.add(id, position, speed);
+      this.#records.set(id, record);
+      if (this.functional.allows(type, "attack")) this.combat.add(id);
+      this.kernel.emit("entity.created", { ...record });
+      return id;
+    }
+    list() {
+      return [...this.#records.values()].map((e) => ({ ...e }));
+    }
+    inspect(id) {
+      const e = this.#records.get(id);
+      return e ? { ...e } : null;
+    }
+    damage(id, amount) {
+      const e = this.#records.get(id);
+      if (!e || !Number.isFinite(amount) || amount < 0) return false;
+      e.hp = Math.max(0, e.hp - amount);
+      this.kernel.emit("entity.health", { id, hp: e.hp });
+      if (e.hp === 0) this.remove(id);
+      return true;
+    }
+    remove(id) {
+      if (!this.#records.delete(id)) return false;
+      this.combat.remove(id);
+      this.movement.remove(id);
+      this.ui.remove(id);
+      this.kernel.emit("entity.removed", { id });
+      return true;
+    }
+  };
+
+  // src/core/buildings.js
+  var Buildings = class {
+    #records = /* @__PURE__ */ new Map();
+    #cells = /* @__PURE__ */ new Map();
+    constructor({ functional, emit = () => {
+    } }) {
+      this.functional = functional;
+      this.emit = emit;
+    }
+    footprint(type, position, rotation = false) {
+      const d = this.functional.type(type);
+      if (d.kind !== "building" || !Number.isInteger(position.x) || !Number.isInteger(position.y)) throw Error("Invalid building");
+      const w = rotation ? d.height : d.width, h = rotation ? d.width : d.height;
+      return Array.from({ length: w * h }, (_, i) => position.x + i % w + ":" + (position.y + Math.floor(i / w)));
+    }
+    canPlace(type, position, rotation = false) {
+      return this.footprint(type, position, rotation).every((k) => !this.#cells.has(k));
+    }
+    reserve(id, clan, type, position, rotation = false) {
+      if (this.#records.has(id) || !this.canPlace(type, position, rotation)) return false;
+      const cells = this.footprint(type, position, rotation);
+      const d = this.functional.type(type);
+      const b = { id, clan, type, position: { ...position }, rotation, cells, hp: d.hp, operational: false };
+      this.#records.set(id, b);
+      for (const k of cells) this.#cells.set(k, id);
+      return true;
+    }
+    complete(id) {
+      const b = this.#records.get(id);
+      if (!b || b.operational) return false;
+      b.operational = true;
+      this.emit("building.completed", this.inspect(id));
+      return true;
+    }
+    list() {
+      return [...this.#records.values()].map((b) => structuredClone(b));
+    }
+    inspect(id) {
+      const b = this.#records.get(id);
+      return b ? structuredClone(b) : null;
+    }
+    capacity(clan) {
+      let total = 0;
+      for (const b of this.#records.values()) if (b.clan === clan && b.operational) total += this.functional.effective(b.type, clan).population ?? 0;
+      return total;
+    }
+    remove(id) {
+      const b = this.#records.get(id);
+      if (!b) return false;
+      for (const k of b.cells) this.#cells.delete(k);
+      this.#records.delete(id);
+      this.emit("building.removed", { id, clan: b.clan });
+      return true;
+    }
+  };
+
+  // src/core/orders.js
+  function registerOrders({ commands, entities, movement, functional, combat }) {
+    commands.register("move", (order) => {
+      var _a;
+      const target = order.target;
+      if (!target || !Number.isFinite(target.x) || !Number.isFinite(target.y)) return [];
+      const ids = [...new Set(order.ids ?? [])].filter((id) => {
+        const e = entities.inspect(id);
+        return e && e.clan === order.actor && functional.allows(e.type, "move");
+      });
+      for (const id of ids) (_a = combat == null ? void 0 : combat.clearTarget) == null ? void 0 : _a.call(combat, id);
+      if (ids.length > 1) {
+        movement.groupOrder(ids, target, { orientation: Number.isFinite(order.orientation) ? order.orientation : 0, isRanged: (id) => {
+          var _a2;
+          return ((_a2 = entities.inspect(id)) == null ? void 0 : _a2.type) === "archer";
+        } });
+        return ids;
+      }
+      return ids.filter((id) => movement.order(id, target, { orientation: order.orientation }));
+    });
+  }
+
+  // src/core/production.js
+  function productionAdapters({ economy, kernel, inspectWorker, canPlace, canRecruit, finishBuilding, finishRecruitment, accessible, progress }) {
+    const debit = (id, clan, cost = {}) => economy.transact(id, clan, Object.fromEntries(Object.entries(cost).map(([k, v]) => [k, -v])));
+    return {
+      harvest: { accessible, deposit(worker, kind, amount) {
+        const e = inspectWorker(worker);
+        return !!e && economy.transact("harvest:" + kernel.id(), e.clan, { [kind]: amount });
+      } },
+      construction: { accessible, progress, reserve(id, clan, cost, position) {
+        return canPlace(position) && debit("build:" + id, clan, cost);
+      }, complete: finishBuilding },
+      recruitment: { eligible: canRecruit, reserve(job) {
+        return debit("recruit:" + job.id, job.clan, job.cost);
+      }, finish: finishRecruitment }
+    };
+  }
+
+  // src/core/world.js
+  function createWorld(config, services) {
+    let world2, entities, buildings, production;
+    const a = assemble({
+      analysis: config.analysis,
+      harvestEnabled: config.harvestEnabled !== false,
+      graphics: services.graphics,
+      session: services.session,
+      movement: { route: services.route },
+      commands: { authorize: services.authorize },
+      interface: { inspect: (id) => entities.inspect(id) ?? buildings.inspect(id) },
+      combat: { nearby: (p, r) => services.nearby(world2, p, r), hostile: (a2, b) => services.hostile(world2, a2, b), move: (a2, b) => services.pursue(world2, a2, b), damage: (a2, b, n) => entities.damage(b, n), stats: (id) => services.combatStats(world2, id), halt: (id) => {
+        var _a;
+        return (_a = services.halt) == null ? void 0 : _a.call(services, world2, id);
+      }, resume: (id) => {
+        var _a;
+        return (_a = services.resume) == null ? void 0 : _a.call(services, world2, id);
+      } },
+      harvest: { accessible: (w, s) => services.harvestAccess(world2, w, s), deposit: (...args) => production.harvest.deposit(...args) },
+      construction: { accessible: (w, s) => services.buildAccess(world2, w, s), reserve: (...args) => production.construction.reserve(...args), complete: (s) => buildings.complete(s.id), progress: services.progress },
+      recruitment: { eligible: (b, j) => services.canRecruit(world2, b, j), reserve: (j) => production.recruitment.reserve(j), finish: (b, j) => services.finishRecruitment(world2, b, j) },
+      ai: { observe: (c) => services.observe(world2, c), decide: services.decide }
+    });
+    const { kernel, engines } = a;
+    buildings = new Buildings({ functional: engines.functional, emit: (t, p) => kernel.emit(t, p) });
+    entities = new Entities({ kernel, ...engines });
+    production = productionAdapters({ economy: engines.economy, kernel, inspectWorker: (id) => entities.inspect(id), canPlace: (p) => services.canPlace(world2, p), canRecruit: (b, j) => services.canRecruit(world2, b, j), finishBuilding: (s) => buildings.complete(s.id), finishRecruitment: (b, j) => services.finishRecruitment(world2, b, j), accessible: () => false });
+    world2 = { ...a, entities, buildings, map: engines.map.generate(config.map) };
+    for (const clan of config.clans ?? []) engines.economy.initialize(clan.id, clan.stock);
+    registerOrders({ ...engines, entities });
+    return world2;
+  }
+
+  // src/design/historical-sprites.js
+  var buildingSprites = /* @__PURE__ */ new Map();
+  var unitSprites = /* @__PURE__ */ new Map();
+  var clanClothes = { 1: "#a84538" };
+  function dims({ type, rot }) {
+    const d = types[type];
+    return rot ? [d.height, d.width] : [d.width, d.height];
+  }
+  function buildingSprite(type, age, enemy, rot, progress = 1) {
+    let large = true, key = [type, age, enemy, rot, large, progress].join(":");
+    if (buildingSprites.has(key)) return buildingSprites.get(key);
+    let c = document.createElement("canvas");
+    c.width = large ? 512 : 256;
+    c.height = large ? 512 : 256;
+    let q = c.getContext("2d");
+    q.translate(large ? 256 : 128, large ? 352 : 208);
+    q.scale(2, 2);
+    let stone = age >= 2, flag = enemy ? "#a34438" : "#416fa0";
+    function p(x, y, h = 0) {
+      return [(x - y) * 24, (x + y) * 12 - h];
+    }
+    function face(points, color) {
+      q.fillStyle = color;
+      q.beginPath();
+      points.forEach((v, i) => i ? q.lineTo(...v) : q.moveTo(...v));
+      q.closePath();
+      q.fill();
+    }
+    function line(a, b, col, w = 0.7) {
+      q.strokeStyle = col;
+      q.lineWidth = w;
+      q.beginPath();
+      q.moveTo(...a);
+      q.lineTo(...b);
+      q.stroke();
+    }
+    function wall(x, y, X, Y, h) {
+      let a = p(x, y), b = p(X, Y), c2 = p(X, Y, h), d = p(x, y, h);
+      face([a, b, c2, d], stone ? "#a39b85" : "#765033");
+      for (let z = 3; z < h; z += stone ? 5 : 3.5) {
+        line(p(x, y, z), p(X, Y, z), stone ? "#665f53" : "#453321", 0.8);
+        line(p(x, y, z + 1), p(X, Y, z + 1), stone ? "#c2b9a2" : "#a57b48", 0.65);
+        if (stone) for (let t = 0.12 + Math.floor(z / 5) % 2 * 0.12; t < 1; t += 0.24) line(p(x + (X - x) * t, y + (Y - y) * t, z), p(x + (X - x) * t, y + (Y - y) * t, Math.min(h, z + 5)), "#716b5d", 0.65);
+      }
+    }
+    function detailedHouse(x, y, w, d, h, r) {
+      let X = x + w, Y = y + d, M = y + d / 2;
+      let seed = 12345;
+      function rnd() {
+        seed = Math.imul(seed, 1664525) + 1013904223 >>> 0;
+        return seed / 4294967296;
+      }
+      function shade(a, b, colors2) {
+        let gr = q.createLinearGradient(...a, ...b);
+        colors2.forEach((v, i) => gr.addColorStop(i / (colors2.length - 1), v));
+        return gr;
+      }
+      function oval(a, rx, ry, col) {
+        q.fillStyle = col;
+        q.beginPath();
+        q.ellipse(a[0], a[1], rx, ry, 0, 0, 7);
+        q.fill();
+      }
+      q.save();
+      q.globalAlpha = 0.22;
+      face([p(x + 0.1, y + 0.15), p(X + 0.55, y + 0.15), p(X + 0.65, Y + 0.55), p(x + 0.15, Y + 0.55)], "#17251a");
+      q.restore();
+      if (progress < 1) {
+        let n = Math.floor(Math.min(1, progress / 0.15) * Math.ceil(d * 12));
+        for (let j = 0; j < n; j++) {
+          let a = y + d * j / Math.ceil(d * 12), b = y + d * (j + 1) / Math.ceil(d * 12);
+          face([p(x, a), p(X, a), p(X, b), p(x, b)], j % 2 ? "#a58050" : "#b18d5b");
+          line(p(x, b), p(X, b), "#694b30", 0.65);
+          line(p(x + w * 0.48, a), p(x + w * 0.48, b), "#795735", 0.5);
+        }
+      }
+      for (let [ax, ay, bx, by, dark] of [...progress < 1 ? [[x, y, X, y, true], [x, y, x, Y, false]] : [], [x, Y, X, Y, false], [X, Y, X, y, true]]) {
+        if (progress === 1) face([p(ax, ay), p(bx, by), p(bx, by, h), p(ax, ay, h)], dark ? "#4b3525" : "#785333");
+        for (let k = 0; k < h; k += 3) {
+          if (progress < 0.15 + 0.4 * (Math.floor(k / 3) + 1) / Math.ceil(h / 3)) break;
+          let hh = Math.min(h, k + 2.7);
+          face([p(ax, ay, k), p(bx, by, k), p(bx, by, hh), p(ax, ay, hh)], shade(p(ax, ay, k), p(ax, ay, hh), dark ? ["#30231b", "#60452e", "#84603d"] : ["#49301e", "#90613a", "#b08651"]));
+          for (let j = 0; j < Math.ceil(w + d) * 5; j++) {
+            let t = rnd(), u = Math.min(1, t + 0.03 + rnd() * 0.12);
+            line(p(ax + (bx - ax) * t, ay + (by - ay) * t, k + 1), p(ax + (bx - ax) * u, ay + (by - ay) * u, k + 1.3), "#36271977", 0.35);
+          }
+        }
+      }
+      for (let k = 2; k < h; k += 3) {
+        if (progress < 0.15 + 0.4 * (Math.floor(k / 3) + 1) / Math.ceil(h / 3)) break;
+        let v = p(X, Y, k);
+        oval(v, 2.1, 1.3, "#b18a57");
+        oval(v, 0.9, 0.65, "#755134");
+      }
+      if (progress >= 0.55) {
+        let door = x + w * 0.5, dw = Math.min(0.18, w * 0.22);
+        face([p(door - dw, Y + 0.015), p(door + dw, Y + 0.015), p(door + dw, Y + 0.015, 13), p(door - dw, Y + 0.015, 13)], "#211c16");
+        for (let t = -dw; t < dw; t += 0.055) line(p(door + t, Y + 0.025, 1), p(door + t, Y + 0.025, 12), "#63462c", 0.7);
+        for (let t of [-dw, dw]) line(p(door + t, Y + 0.03), p(door + t, Y + 0.03, 14), "#b08a55", 1.8);
+        line(p(door - dw, Y + 0.03, 14), p(door + dw, Y + 0.03, 14), "#b08a55", 2);
+        oval(p(door + dw * 0.5, Y + 0.04, 6), 0.8, 0.8, "#c8a86c");
+        for (let t of [0.18, 0.82]) {
+          if (progress < (t < 0.5 ? 0.59 : 0.63)) continue;
+          let a = x + w * t;
+          face([p(a - 0.085, Y + 0.02, 9), p(a + 0.085, Y + 0.02, 9), p(a + 0.085, Y + 0.02, 15), p(a - 0.085, Y + 0.02, 15)], "#211d17");
+          line(p(a - 0.11, Y + 0.03, 9), p(a + 0.11, Y + 0.03, 9), "#bc9860", 1.5);
+          line(p(a, Y + 0.03, 9), p(a, Y + 0.03, 15), "#927044", 0.8);
+        }
+      }
+      if (progress < 0.65) return;
+      function rafters(project, xx, yy, XX, YY, MM) {
+        for (let j = 0; j <= Math.floor(Math.min(1, (progress - 0.65) / 0.15) * 6); j++) {
+          let a = xx + (XX - xx) * j / 6;
+          line(project(a, yy - 0.13, h - 2), project(a, MM, h + r), "#775332", 1.8);
+          line(project(a, MM, h + r), project(a, YY + 0.13, h - 2), "#775332", 1.8);
+        }
+      }
+      if (w === 3 && d === 4) {
+        let rp = function(a, b, h2 = 0) {
+          return p(ox + b - oy, oy + a - ox, h2);
+        };
+        let ox = x, oy = y;
+        {
+          let x2 = ox, y2 = oy, w2 = 4, d2 = 3, X2 = x2 + w2, Y2 = y2 + d2, M2 = y2 + d2 / 2;
+          if (progress < 0.8) {
+            rafters(rp, x2, y2, X2, Y2, M2);
+            return;
+          }
+          let cover = Math.floor((progress - 0.8) / 0.2 * 12 + 1e-8) / 12;
+          if (progress < 1) rafters(rp, x2, y2, X2, Y2, M2);
+          if (progress === 1) {
+            face([rp(X2, y2, h), rp(X2, Y2, h), rp(X2, M2, h + r)], "#60442b");
+            for (let k = 2; k < r; k += 3) {
+              let f = k / r;
+              line(rp(X2, y2 + (M2 - y2) * f, h + k), rp(X2, Y2 - (Y2 - M2) * f, h + k), "#a07847", 0.8);
+            }
+          }
+          for (let side of [-1, 1]) {
+            let e = side < 0 ? y2 - 0.13 : Y2 + 0.13;
+            let pts = [rp(x2 - 0.12, M2, h + r), rp(X2 + 0.12, M2, h + r), rp(X2 + 0.12, e, h - 2), rp(x2 - 0.12, e, h - 2)];
+            if (progress < 1) {
+              let end = x2 - 0.12 + (X2 - x2 + 0.24) * cover;
+              q.save();
+              let clip = [rp(x2 - 0.12, M2, h + r), rp(end, M2, h + r), rp(end, e, h - 2), rp(x2 - 0.12, e, h - 2)];
+              q.beginPath();
+              clip.forEach((v, i) => i ? q.lineTo(...v) : q.moveTo(...v));
+              q.closePath();
+              q.clip();
+            }
+            face(pts, shade(pts[0], pts[3], side < 0 ? ["#b69a59", "#8c713e", "#594a2d"] : ["#dfc080", "#b18a47", "#826033"]));
+            q.save();
+            q.beginPath();
+            pts.forEach((v, i) => i ? q.lineTo(...v) : q.moveTo(...v));
+            q.closePath();
+            q.clip();
+            for (let i = 0; i < Math.ceil(w2 * 240); i++) {
+              let t = rnd(), f = rnd(), l = 0.025 + rnd() * 0.12;
+              let xx = x2 - 0.12 + (w2 + 0.24) * t;
+              let yy = M2 + (e - M2) * f;
+              let hh = h + r - (r + 2) * f;
+              line(rp(xx, yy, hh), rp(xx + (rnd() - 0.5) * 0.045, M2 + (e - M2) * Math.min(1, f + l), h + r - (r + 2) * Math.min(1, f + l)), ["#f1d59488", "#6a4b2877", "#d7ad6388", "#8e713f99"][Math.floor(rnd() * 4)], 0.35 + rnd() * 0.45);
+            }
+            q.restore();
+            for (let i = 0; i < w2 * 32; i++) {
+              let t = i / (w2 * 32), xx = x2 - 0.12 + (w2 + 0.24) * t;
+              line(rp(xx, e, h - 2), rp(xx + 0.02, e + 0.015 * side, h - 3 - rnd() * 2), "#a9874d", 0.8);
+            }
+            if (progress < 1) q.restore();
+          }
+          let ridgeEnd = progress < 1 ? x2 - 0.13 + (X2 - x2 + 0.26) * cover : X2 + 0.13;
+          line(rp(x2 - 0.13, M2, h + r), rp(ridgeEnd, M2, h + r), "#786039", 2.4);
+          line(rp(x2 - 0.13, M2, h + r + 0.7), rp(ridgeEnd, M2, h + r + 0.7), "#d0b06e", 0.9);
+        }
+      } else {
+        if (progress < 0.8) {
+          rafters(p, x, y, X, Y, M);
+          return;
+        }
+        let cover = Math.floor((progress - 0.8) / 0.2 * 12 + 1e-8) / 12;
+        if (progress < 1) rafters(p, x, y, X, Y, M);
+        if (progress === 1) {
+          face([p(X, y, h), p(X, Y, h), p(X, M, h + r)], "#60442b");
+          for (let k = 2; k < r; k += 3) {
+            let f = k / r;
+            line(p(X, y + (M - y) * f, h + k), p(X, Y - (Y - M) * f, h + k), "#a07847", 0.8);
+          }
+        }
+        for (let side of [-1, 1]) {
+          let e = side < 0 ? y - 0.13 : Y + 0.13;
+          let pts = [p(x - 0.12, M, h + r), p(X + 0.12, M, h + r), p(X + 0.12, e, h - 2), p(x - 0.12, e, h - 2)];
+          if (progress < 1) {
+            let end = x - 0.12 + (X - x + 0.24) * cover;
+            q.save();
+            let clip = [p(x - 0.12, M, h + r), p(end, M, h + r), p(end, e, h - 2), p(x - 0.12, e, h - 2)];
+            q.beginPath();
+            clip.forEach((v, i) => i ? q.lineTo(...v) : q.moveTo(...v));
+            q.closePath();
+            q.clip();
+          }
+          face(pts, shade(pts[0], pts[3], side < 0 ? ["#b69a59", "#8c713e", "#594a2d"] : ["#dfc080", "#b18a47", "#826033"]));
+          q.save();
+          q.beginPath();
+          pts.forEach((v, i) => i ? q.lineTo(...v) : q.moveTo(...v));
+          q.closePath();
+          q.clip();
+          for (let i = 0; i < Math.ceil(w * 240); i++) {
+            let t = rnd(), f = rnd(), l = 0.025 + rnd() * 0.12;
+            let xx = x - 0.12 + (w + 0.24) * t;
+            let yy = M + (e - M) * f;
+            let hh = h + r - (r + 2) * f;
+            line(p(xx, yy, hh), p(xx + (rnd() - 0.5) * 0.045, M + (e - M) * Math.min(1, f + l), h + r - (r + 2) * Math.min(1, f + l)), ["#f1d59488", "#6a4b2877", "#d7ad6388", "#8e713f99"][Math.floor(rnd() * 4)], 0.35 + rnd() * 0.45);
+          }
+          q.restore();
+          for (let i = 0; i < w * 32; i++) {
+            let t = i / (w * 32), xx = x - 0.12 + (w + 0.24) * t;
+            line(p(xx, e, h - 2), p(xx + 0.02, e + 0.015 * side, h - 3 - rnd() * 2), "#a9874d", 0.8);
+          }
+          if (progress < 1) q.restore();
+        }
+        let ridgeEnd = progress < 1 ? x - 0.13 + (X - x + 0.26) * cover : X + 0.13;
+        line(p(x - 0.13, M, h + r), p(ridgeEnd, M, h + r), "#786039", 2.4);
+        line(p(x - 0.13, M, h + r + 0.7), p(ridgeEnd, M, h + r + 0.7), "#d0b06e", 0.9);
+      }
+    }
+    function house(x, y, w, d, h, r) {
+      if (large && age === 1) {
+        detailedHouse(x, y, w, d, h, r);
+        return;
+      }
+      let X = x + w, Y = y + d;
+      wall(x, Y, X, Y, h);
+      wall(X, Y, X, y, h);
+      let ridge = y + d / 2;
+      face([p(x - 0.08, Y + 0.09, h - 1), p(X + 0.08, Y + 0.09, h - 1), p(X + 0.08, ridge, h + r), p(x - 0.08, ridge, h + r)], stone ? "#88452e" : "#96763e");
+      face([p(x, y, h), p(X, y, h), p(X, ridge, h + r), p(x, ridge, h + r)], stone ? "#9d4e32" : "#b89a56");
+      face([p(x, ridge, h + r), p(X, ridge, h + r), p(X, Y, h), p(x, Y, h)], stone ? "#b76440" : "#c6a567");
+      face([p(X, y, h), p(X, Y, h), p(X, ridge, h + r)], stone ? "#817d70" : "#68482e");
+      for (let t = 0; t <= 1; t += 0.07) {
+        line(p(x + w * t, ridge, h + r), p(x + w * t, Y, h), stone ? "#783c2b" : "#8c703d", 0.8);
+        line(p(x + w * t, ridge, h + r), p(x + w * t, y, h), stone ? "#713c2b" : "#8b713f", 0.7);
+      }
+      for (let t = 0.2; t < 1; t += 0.2) line(p(x, ridge + (Y - ridge) * t, h + r * (1 - t)), p(X, ridge + (Y - ridge) * t, h + r * (1 - t)), stone ? "#d18a58" : "#e0c58a", 0.6);
+      line(p(x - 0.1, ridge, h + r), p(X + 0.1, ridge, h + r), "#59432d", 2);
+      for (let t of [0, 1]) {
+        line(p(x + w * t, Y, 0), p(x + w * t, Y, h), "#513b29", 2);
+        line(p(X, y + d * t, 0), p(X, y + d * t, h), "#513b29", 2);
+      }
+      line(p(x, Y, h - 1), p(X, Y, h - 1), "#5f4931", 2);
+      line(p(X, Y, h - 1), p(X, y, h - 1), "#5f4931", 2);
+      let door = x + w * 0.5;
+      face([p(door - 0.12, Y), p(door + 0.12, Y), p(door + 0.12, Y, 13), p(door - 0.12, Y, 13)], "#382b20");
+      line(p(door - 0.13, Y, 13), p(door + 0.13, Y, 13), "#c3a47a", 1.5);
+      for (let t of [0.18, 0.82]) {
+        let a = x + w * t;
+        face([p(a - 0.07, Y, 11), p(a + 0.07, Y, 11), p(a + 0.07, Y, 18), p(a - 0.07, Y, 18)], "#40382b");
+        line(p(a, Y, 11), p(a, Y, 18), "#c8a86c", 0.8);
+      }
+    }
+    function banner(x, y, h) {
+      let a = p(x, y, h);
+      line(p(x, y), [a[0], a[1] - 8], "#493a29", 1.4);
+      face([[a[0], a[1] - 8], [a[0] + 12, a[1] - 6], [a[0] + 12, a[1] + 4], [a[0] + 6, a[1] + 1], [a[0], a[1] + 4]], flag);
+      line([a[0] + 6, a[1] - 5], [a[0] + 6, a[1]], "#e0bf6a", 1);
+    }
+    if (large && ["centre", "caserne", "archerie", "ferme", "bucheron", "entrepot"].includes(type)) {
+      let tile = function(a, b, col) {
+        face([p(a, b), p(a + 1, b), p(a + 1, b + 1), p(a, b + 1)], col);
+        for (let k = 0; k < 65; k++) {
+          let u = (k * 73 + 19) % 101 / 101, v = (k * 47 + 11) % 103 / 103;
+          let t = p(a + u, b + v);
+          q.fillStyle = k % 3 === 0 ? "#ead4a32b" : "#44331c24";
+          q.fillRect(t[0], t[1], 1.2, 0.65);
+        }
+      };
+      let [w, d] = dims({ type, rot });
+      if (rot) q.transform(0, 0.5, -2, 0, 0, 0);
+      if (rot) [w, d] = [d, w];
+      let x = -w / 2, y = -d / 2;
+      for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) tile(x + i, y + j, "#98734b");
+      if (type === "centre") {
+        house(x, y, 3, 1, 25, 15);
+        house(x + 1, y + 1, 1, 1, 20, 10);
+        if (progress < 0.95) {
+          buildingSprites.set(key, c);
+          return c;
+        }
+        let a = p(0, 1.3);
+        q.fillStyle = "#66513c";
+        q.beginPath();
+        q.ellipse(a[0], a[1], 8, 5, 0, 0, 7);
+        q.fill();
+        q.fillStyle = "#567b91";
+        q.beginPath();
+        q.ellipse(a[0], a[1] - 2, 5, 3, 0, 0, 7);
+        q.fill();
+        banner(1, 0, 32);
+      } else if (type === "bucheron") {
+        house(x, y, 1, 1, 19, 12);
+        if (progress < 0.95) {
+          buildingSprites.set(key, c);
+          return c;
+        }
+        for (let i = 0; i < 5; i++) line(p(x + 1.15, y + 0.15 + i * 0.15, 3), p(x + 1.85, y + 0.15 + i * 0.15, 3), "#68472c", 4);
+        line(p(x + 1.5, y + 0.5, 4), p(x + 1.5, y + 0.5, 17), "#533b25", 2);
+        line(p(x + 1.5, y + 0.5, 17), p(x + 1.7, y + 0.5, 17), "#aaa9a1", 3);
+      } else if (type === "ferme") {
+        for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+          if (i === 0 && j === 0) continue;
+          let a = x + i, b = y + j;
+          tile(a, b, i === 0 ? "#697b40" : j === 0 ? "#657d42" : "#a48b43");
+          if (i === 0 && j === 1) {
+            for (let k = 0.15; k < 1; k += 0.2) line(p(a + k, b + 0.1), p(a + k, b + 0.9), "#a9c46b", 2);
+          } else if (j === 0 || i === 0) {
+            for (let k = 0; k < 3; k++) {
+              let v = p(a + 0.2 + k * 0.27, b + 0.5, 3);
+              q.fillStyle = i === 0 ? "#e1d8bd" : "#654c36";
+              q.beginPath();
+              q.ellipse(v[0], v[1], 5, 3, 0, 0, 7);
+              q.fill();
+            }
+            for (let k of [0, 1]) {
+              line(p(a + k, b, 6), p(a + k, b + 1, 6), "#65452b", 2);
+              line(p(a, b + k, 6), p(a + 1, b + k, 6), "#65452b", 2);
+            }
+          } else for (let k = 0.15; k < 1; k += 0.18) line(p(a + k, b + 0.1), p(a + k, b + 0.9), "#e1c66c", 2);
+        }
+        house(x, y, 1, 1, 19, 12);
+      } else if (type === "archerie") {
+        house(x, y, 2, 1, 22, 12);
+        if (progress < 0.95) {
+          buildingSprites.set(key, c);
+          return c;
+        }
+        let a = p(x + 0.4, y + 1, 15);
+        q.fillStyle = "#c19b63";
+        q.fillRect(a[0] - 7, a[1] - 5, 14, 10);
+        q.strokeStyle = "#533923";
+        q.beginPath();
+        q.moveTo(a[0] - 4, a[1] - 4);
+        q.quadraticCurveTo(a[0] + 5, a[1], a[0] - 4, a[1] + 4);
+        q.closePath();
+        q.stroke();
+        line([a[0] - 6, a[1]], [a[0] + 6, a[1]], "#533923", 1);
+        for (let j = 0; j < 3; j++) {
+          let b = p(x + 0.25, y + 1.35 + j * 0.65, 12);
+          line([b[0] - 5, b[1] + 12], b, "#65452b", 2);
+          line([b[0] + 5, b[1] + 12], b, "#65452b", 2);
+          for (let [rr, col] of [[7, "#d7b87a"], [5, "#a74d36"], [3, "#e6cc92"], [1.5, "#a74d36"]]) {
+            q.fillStyle = col;
+            q.beginPath();
+            q.ellipse(b[0], b[1], rr * 0.65, rr, 0, 0, 7);
+            q.fill();
+          }
+        }
+        for (let j = 0; j < 3; j++) {
+          let b = p(x + 1.05 + j * 0.3, y + 1.25, 10);
+          line([b[0], b[1] + 10], [b[0], b[1] - 8], "#795333", 2);
+          q.strokeStyle = "#b88a49";
+          q.beginPath();
+          q.moveTo(b[0], b[1] - 8);
+          q.quadraticCurveTo(b[0] + 8, b[1], b[0], b[1] + 8);
+          q.stroke();
+        }
+      } else if (type === "caserne") {
+        house(x, y, 2, 1, 22, 12);
+        if (progress < 0.95) {
+          buildingSprites.set(key, c);
+          return c;
+        }
+        for (let [dx, dy] of [[0.5, 1.8], [1.5, 2.4]]) {
+          let a = x + dx, b = y + dy;
+          line(p(a, b), p(a, b, 24), "#65452b", 3);
+          line(p(a - 0.28, b, 16), p(a + 0.28, b, 16), "#a88a4e", 5);
+          line(p(a, b, 9), p(a, b, 19), "#d0b477", 8);
+          let h = p(a, b, 23);
+          q.fillStyle = "#ddc38a";
+          q.beginPath();
+          q.ellipse(h[0], h[1], 4, 5, 0, 0, 7);
+          q.fill();
+          for (let k = -2; k <= 2; k++) line([h[0] + k, h[1] - 3], [h[0] + k + 0.5, h[1] + 3], "#b09555", 0.5);
+          line(p(a - 0.12, b, 12), p(a + 0.12, b, 12), "#725334", 2);
+        }
+        banner(x + 1.8, y + 2.8, 25);
+      } else {
+        let X = x + 3, Y = y + 4, M = y + 2, h = 29, r = 22;
+        house(x, y, 3, 4, h, r);
+        if (progress < 0.95) {
+          buildingSprites.set(key, c);
+          return c;
+        }
+        let A = p(x, Y), B = p(X, Y), C = p(X, Y, h - 3), D = p(x, Y, h - 3);
+        face([A, B, C, D], "#30251b");
+        for (let i = 0; i < 3; i++) {
+          let u = x + i + 0.14;
+          for (let j = 0; j < 3; j++) {
+            let v = Y - 0.12 - j * 0.17, hh = 5 + j * 3;
+            face([p(u, v, hh), p(u + 0.62, v, hh), p(u + 0.62, v, hh + 3), p(u, v, hh + 3)], j % 2 ? "#a17a43" : "#c3a16a");
+            line(p(u, v, hh + 1), p(u + 0.62, v, hh + 1), "#6b4c2b", 0.8);
+          }
+        }
+        for (let t of [0, 1, 2, 3]) {
+          let u = x + t;
+          line(p(u, Y + 0.02), p(u, Y + 0.02, h - 1), "#39281b", 5);
+          line(p(u - 0.035, Y + 0.035), p(u - 0.035, Y + 0.035, h - 1), "#a37a49", 1.3);
+          if (t < 3) {
+            line(p(u, Y + 0.04, h - 11), p(u + 0.38, Y + 0.04, h - 1), "#795331", 3);
+            line(p(u + 1, Y + 0.04, h - 11), p(u + 0.62, Y + 0.04, h - 1), "#795331", 3);
+          }
+        }
+        line(p(x, Y + 0.04, h - 2), p(X, Y + 0.04, h - 2), "#523822", 5);
+        line(p(x, Y + 0.04, h), p(X, Y + 0.04, h), "#b08a51", 1.2);
+        for (let t of [0.2, 2.8]) {
+          let v = p(x + t, Y + 0.12, 3);
+          q.fillStyle = "#755033";
+          q.beginPath();
+          q.ellipse(v[0], v[1], 3.5, 4.5, 0, 0, 7);
+          q.fill();
+          q.strokeStyle = "#c2a16b";
+          q.lineWidth = 0.8;
+          q.stroke();
+        }
+        banner(X - 0.1, Y - 0.1, 32);
+      }
+    } else if (type === "centre") {
+      house(-0.55, -0.7, 1.25, 1.35, 25, 15);
+      house(-0.85, -0.25, 0.65, 0.9, 18, 10);
+      house(-0.45, -0.55, 0.65, 0.65, 43, 9);
+      banner(0.65, 0.5, 39);
+    } else if (type === "caserne") {
+      let w = rot ? 1.6 : 0.85, d = rot ? 0.85 : 1.6;
+      house(-w / 2, -d / 2, w, d, 22, 12);
+      banner(w / 2, d / 2, 30);
+      let a = p(-w / 2, d / 2);
+      q.fillStyle = "#9b7345";
+      q.beginPath();
+      q.arc(a[0], a[1] - 8, 5, 0, 7);
+      q.fill();
+      q.strokeStyle = "#e0c69a";
+      q.stroke();
+    } else if (type === "maison") {
+      house(-0.43, -0.43, 0.86, 0.86, 19, 12);
+    } else if (type === "ferme") {
+      face([p(-0.48, -0.48), p(0.48, -0.48), p(0.48, 0.48), p(-0.48, 0.48)], "#735337");
+      for (let a = -0.4; a < 0.5; a += 0.16) {
+        line(p(a, -0.42), p(a, 0.42), "#b6a055", 2);
+        for (let b = -0.4; b < 0.5; b += 0.14) line(p(a, b), p(a, b, 4), "#d0bc6b", 0.8);
+      }
+    } else {
+      let gate = type === "porte";
+      if (stone) {
+        wall(-0.45, 0.42, 0.45, 0.42, 22);
+        wall(0.45, 0.42, 0.45, -0.42, 22);
+        face([p(-0.45, -0.42, 22), p(0.45, -0.42, 22), p(0.45, 0.42, 22), p(-0.45, 0.42, 22)], "#b9b19c");
+        for (let t = -0.4; t < 0.5; t += 0.3) face([p(t, 0.42, 22), p(t + 0.14, 0.42, 22), p(t + 0.14, 0.42, 27), p(t, 0.42, 27)], "#b4aa94");
+      } else {
+        for (let t = -0.44; t < 0.5; t += 0.13) {
+          let a = p(t, 0.42);
+          face([[a[0] - 2, a[1]], [a[0] + 2, a[1]], [a[0] + 2, a[1] - 23], [a[0], a[1] - 28], [a[0] - 2, a[1] - 23]], "#8d673e");
+          line([a[0] - 1, a[1] - 2], [a[0] - 1, a[1] - 23], "#b48b53", 0.7);
+        }
+      }
+      if (gate) {
+        face([p(-0.25, 0.43), p(0.25, 0.43), p(0.25, 0.43, 18), p(-0.25, 0.43, 18)], "#4b3425");
+        line(p(-0.25, 0.43, 8), p(0.25, 0.43, 8), "#a48b61", 2);
+      }
+    }
+    buildingSprites.set(key, c);
+    return c;
+  }
+  function unitSprite(o) {
+    var _a, _b, _c, _d, _e;
+    const tick = o.time ?? 0, moving = o.state === "walk", phase = moving ? Math.floor(tick * 12 * 8 / (2 * Math.PI)) % 8 : 0, work = o.state === "work", hit = o.state === "attack", selected = !!o.selected, key = [o.type, o.clan, o.enemy, moving, phase, work ? Math.floor(tick * 9) % 8 : -1, hit, selected, (_a = o.special) == null ? void 0 : _a.role, o.carry || 0, o.tool].join(",");
+    if (unitSprites.has(key)) return unitSprites.get(key);
+    let c = document.createElement("canvas");
+    c.width = 64;
+    c.height = 76;
+    let h = c.getContext("2d");
+    h.translate(32, 60);
+    h.scale(2, 2);
+    h.fillStyle = "#18261b30";
+    h.beginPath();
+    h.ellipse(0, 4, 10, 5, 0, 0, 7);
+    h.fill();
+    if (selected) {
+      h.strokeStyle = "#fff5a2";
+      h.beginPath();
+      h.ellipse(0, 3, 11, 6, 0, 0, 7);
+      h.stroke();
+    }
+    let stride = moving ? Math.sin(phase * Math.PI / 4) * 4 : 0;
+    h.strokeStyle = "#302c25";
+    h.lineWidth = 3;
+    h.beginPath();
+    h.moveTo(-3, -8);
+    h.lineTo(-5 + stride, 3);
+    h.moveTo(3, -8);
+    h.lineTo(5 - stride, 3);
+    h.stroke();
+    h.fillStyle = o.clan > 1 ? { 2: "#a84538", 3: "#d6b43b", 4: "#42964b" }[o.clan] || "#416fa0" : o.enemy ? clanClothes[Number(o.enemy)] || "#a84538" : ((_b = o.special) == null ? void 0 : _b.role) === "bucheron" ? "#80603b" : ((_c = o.special) == null ? void 0 : _c.role) === "ferme" ? "#77914a" : ((_d = o.special) == null ? void 0 : _d.role) === "entrepot" ? "#9b7954" : "#416fa0";
+    h.fillRect(-5, -19, 10, 12);
+    h.fillStyle = "#d5ad85";
+    h.beginPath();
+    h.arc(0, -23, 4, 0, 7);
+    h.fill();
+    if (work) {
+      let yy = -15 + Math.sin(Math.floor(tick * 9) % 8) * 9;
+      h.strokeStyle = "#c8ad79";
+      h.beginPath();
+      h.moveTo(4, -15);
+      h.lineTo(12, yy);
+      h.stroke();
+      h.strokeStyle = "#795333";
+      h.beginPath();
+      h.moveTo(12, yy + 5);
+      h.lineTo(12, yy - 8);
+      h.stroke();
+      h.strokeStyle = "#a5a59a";
+      h.lineWidth = 3;
+      h.beginPath();
+      h.moveTo(8, yy - 8);
+      h.lineTo(16, yy - 8);
+      h.stroke();
+      if (o.tool === "pelle") {
+        h.fillStyle = "#a5a59a";
+        h.fillRect(10, yy + 2, 5, 7);
+      }
+    }
+    if (((_e = o.special) == null ? void 0 : _e.role) === "entrepot") {
+      h.fillStyle = "#805631";
+      h.fillRect(7, -7, 11, 7);
+      h.beginPath();
+      h.arc(16, 2, 3, 0, 7);
+      h.fill();
+      if (o.carry) {
+        h.fillStyle = "#d3b36d";
+        h.fillRect(8, -11, 9, 5);
+      }
+    }
+    if (o.type === "mannequin") {
+      h.fillStyle = "#77502d";
+      h.fillRect(-2, -24, 4, 29);
+      h.fillRect(-12, -19, 24, 3);
+      h.fillStyle = "#d5b477";
+      h.fillRect(-7, -20, 14, 13);
+      h.beginPath();
+      h.arc(0, -25, 5, 0, 7);
+      h.fill();
+    }
+    if (o.type === "archer") {
+      h.fillStyle = "#77502d";
+      h.fillRect(-8, -22, 4, 17);
+      h.strokeStyle = "#d7bd85";
+      h.lineWidth = 1.5;
+      h.beginPath();
+      h.moveTo(7, -26);
+      h.quadraticCurveTo(22, -15, 7, -4);
+      h.stroke();
+      h.strokeStyle = "#e7dfc7";
+      h.beginPath();
+      h.moveTo(7, -26);
+      h.lineTo(hit ? 2 : 7, -15);
+      h.lineTo(7, -4);
+      h.stroke();
+    }
+    if (o.type === "soldat") {
+      h.strokeStyle = "#ddd0ac";
+      h.beginPath();
+      h.moveTo(5, -9);
+      h.lineTo(13, -27 + (hit ? 9 : 0));
+      h.stroke();
+    }
+    unitSprites.set(key, c);
+    return c;
+  }
+
+  // src/graphics/world-view.js
+  var WorldView = class {
+    constructor(canvas2) {
+      this.canvas = canvas2;
+      this.ctx = canvas2.getContext("2d");
+      this.zoom = 0.65;
+      this.x = 0;
+      this.y = 0;
+      this.terrain = /* @__PURE__ */ new Map();
+    }
+    project(x, y) {
+      return [this.x + (x - y) * 24 * this.zoom, this.y + (x + y) * 12 * this.zoom];
+    }
+    unproject(x, y) {
+      const a = (x - this.x) / (24 * this.zoom), b = (y - this.y) / (12 * this.zoom);
+      return { x: (a + b) / 2, y: (b - a) / 2 };
+    }
+    center(x, y) {
+      this.x = this.canvas.width / 2 - (x - y) * 24 * this.zoom;
+      this.y = this.canvas.height / 2 - (x + y) * 12 * this.zoom;
+    }
+    resize(w, h) {
+      this.canvas.width = w;
+      this.canvas.height = h;
+    }
+    #sector(map, sx, sy) {
+      const key = sx + ":" + sy;
+      if (this.terrain.has(key)) return this.terrain.get(key);
+      const n = 16, c = document.createElement("canvas");
+      c.width = n * 48 + 2;
+      c.height = n * 24 + 2;
+      const g = c.getContext("2d");
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+        const tx = sx * n + x, ty = sy * n + y;
+        if (tx >= map.width || ty >= map.height) continue;
+        const t = map.tiles[ty * map.width + tx], px = n * 24 + (x - y) * 24, py = (x + y) * 12;
+        g.fillStyle = t.terrain === "water" ? "#466f80" : (tx * 13 + ty * 7) % 3 === 0 ? "#697d43" : "#64783f";
+        g.beginPath();
+        g.moveTo(px, py);
+        g.lineTo(px + 24, py + 12);
+        g.lineTo(px, py + 24);
+        g.lineTo(px - 24, py + 12);
+        g.closePath();
+        g.fill();
+      }
+      this.terrain.set(key, c);
+      return c;
+    }
+    render(map, objects, time = 0) {
+      const g = this.ctx, z = this.zoom;
+      g.fillStyle = "#171e18";
+      g.fillRect(0, 0, this.canvas.width, this.canvas.height);
+      for (let sy = 0; sy < Math.ceil(map.height / 16); sy++) for (let sx = 0; sx < Math.ceil(map.width / 16); sx++) {
+        const [x, y] = this.project(sx * 16, sy * 16), w = 770 * z, h = 386 * z, left = x - 384 * z;
+        if (left + w < 0 || left > this.canvas.width || y + h < 0 || y > this.canvas.height) continue;
+        g.drawImage(this.#sector(map, sx, sy), left, y, w, h);
+      }
+      const visible = objects.map((o) => ({ o, p: this.project(o.x, o.y) })).filter(({ p }) => p[0] > -300 * z && p[0] < this.canvas.width + 300 * z && p[1] > -300 * z && p[1] < this.canvas.height + 300 * z).sort((a, b) => a.o.x + a.o.y - b.o.x - b.o.y);
+      for (const { o, p: [x, y] } of visible) {
+        if (o.kind === "building") {
+          const s = buildingSprite(o.type, o.age ?? 1, !!o.enemy, !!o.rotation, o.progress ?? 1);
+          g.drawImage(s, x - 128 * z, y - 176 * z, 256 * z, 256 * z);
+        } else {
+          const s = unitSprite({ ...o, time });
+          g.drawImage(s, x - 16 * z, y - 30 * z, 32 * z, 38 * z);
+        }
+      }
+    }
+    clear() {
+      this.terrain.clear();
+    }
+  };
+
+  // src/content/combat-test.js
+  var colors = ["Bleu", "Rouge", "Jaune", "Vert"];
+  function battlePlan(count, type, clans) {
+    if (!Number.isInteger(count) || count < 1 || count > 5e3 || ![2, 3, 4].includes(clans) || !["soldat", "archer", "mixte"].includes(type)) throw Error("Param\xE8tres invalides");
+    return Array.from({ length: clans }, (_, i) => {
+      const angle = [0, Math.PI, Math.PI / 2, 3 * Math.PI / 2][i], dx = Math.cos(angle), dy = Math.sin(angle), cols = Math.ceil(Math.sqrt(count)), rows = Math.ceil(count / cols);
+      return Array.from({ length: count }, (_2, j) => {
+        const lateral = (j % cols - (cols - 1) / 2) * 0.9, depth = Math.floor(j / cols) * 0.9;
+        return { clan: i + 1, type: type === "mixte" ? j < Math.ceil(count / 2) ? "soldat" : "archer" : type, position: { x: 100 + dx * (50 + depth) - dy * lateral, y: 100 + dy * (50 + depth) + dx * lateral }, target: { x: 100 - dy * lateral, y: 100 + dx * lateral } };
+      });
+    });
+  }
+
+  // app/web/main.js
+  var battle = false;
+  var goals = /* @__PURE__ */ new Map();
+  var $ = (id) => document.getElementById(id);
+  var canvas = $("field");
+  var view = new WorldView(canvas);
+  var world = null;
+  var last = 0;
+  var session = new Session({ createWorld: (config) => createWorld(config, { graphics: {}, session: {}, route: (p, t) => [t], authorize: (o) => o.actor === 1, nearby: (w, p, r) => w.engines.movement.nearby(p, r), hostile: (w, a, b) => {
+    var _a, _b;
+    return ((_a = w.entities.inspect(a)) == null ? void 0 : _a.clan) !== ((_b = w.entities.inspect(b)) == null ? void 0 : _b.clan);
+  }, pursue: (w, a, b) => w.engines.movement.order(a, w.engines.movement.position(b)), combatStats: (w, id) => {
+    var _a;
+    if (!battle) return null;
+    const t = (_a = w.entities.inspect(id)) == null ? void 0 : _a.type;
+    return t === "archer" ? { detect: 15, range: 10, interval: 1.5, damage: 8, projectileSpeed: 12 } : { detect: 15, range: 1.05, interval: 1, damage: 15 };
+  }, halt: (w, id) => w.engines.movement.stop(id), resume: (w, id) => {
+    if (goals.has(id)) w.engines.movement.order(id, goals.get(id));
+  }, harvestAccess: () => false, buildAccess: () => false, canPlace: () => false, canRecruit: () => false, finishRecruitment: () => false, observe: () => ({}), decide: () => [] }), notify: (e) => {
+    if (e === "resume-required") $("resumeDialog").showModal();
+  } });
+  function resize() {
+    view.resize(innerWidth, innerHeight);
+    if (world) view.center(battle ? 100 : 16, battle ? 100 : 16);
+  }
+  addEventListener("resize", resize);
+  $("start").onclick = () => {
+    battle = false;
+    view.zoom = 0.65;
+    world = session.start({ map: { width: 32, height: 32, seed: 42 }, harvestEnabled: false, clans: [{ id: 1, stock: { wood: 500, food: 500, stone: 500, gold: 500 } }] });
+    const id = world.kernel.id();
+    world.buildings.reserve(id, 1, "centre", { x: 14, y: 14 });
+    world.buildings.complete(id);
+    $("menu").hidden = true;
+    $("game").hidden = false;
+    view.clear();
+    resize();
+    last = performance.now();
+  };
+  $("back").onclick = () => {
+    var _a;
+    session.end();
+    world = null;
+    battle = false;
+    goals.clear();
+    showPanel("main");
+    $("game").hidden = true;
+    $("menu").hidden = false;
+    (_a = window.GameUpdate) == null ? void 0 : _a.menuReady();
+  };
+  $("manualPause").onclick = () => session.status === "paused" ? session.resume() : session.pause();
+  $("resumeYes").onclick = () => {
+    session.resume();
+    $("resumeDialog").close();
+    last = performance.now();
+  };
+  document.addEventListener("visibilitychange", () => {
+    session.visibility(document.hidden);
+    last = performance.now();
+  });
+  function frame(now) {
+    if (world) {
+      session.advance(Math.min(0.1, Math.max(0, (now - last) / 1e3)));
+      const objects = [...world.buildings.list().map((b) => ({ ...b, kind: "building", x: b.position.x + 1.5, y: b.position.y + 2 })), ...world.entities.list().map((e) => ({ ...e, ...world.engines.movement.position(e.id), kind: "unit", selected: world.engines.interface.selection().includes(e.id) }))];
+      view.render(world.map, objects, world.kernel.time);
+      if (battle) {
+        const counts = [0, 0, 0, 0];
+        for (const e of world.entities.list()) counts[e.clan - 1]++;
+        $("top").textContent = counts.slice(0, Number($("battleClans").value)).map((n, i) => colors[i] + " " + n).join(" \xB7 ");
+      } else {
+        const stock = world.engines.economy.stock(1);
+        $("top").textContent = "Bois " + stock.wood + " \xB7 Nourriture " + stock.food + " \xB7 Pierre " + stock.stone + " \xB7 Or " + stock.gold;
+      }
+    }
+    last = now;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  var pointers = /* @__PURE__ */ new Map();
+  var gesture = null;
+  canvas.addEventListener("pointerdown", (e) => {
+    if (!world) return;
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.offsetX, y: e.offsetY });
+    if (pointers.size === 1) gesture = { start: { x: e.offsetX, y: e.offsetY }, multi: false };
+    else if (pointers.size === 2) {
+      const [a, b] = pointers.values();
+      gesture = { multi: true, d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    }
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, { x: e.offsetX, y: e.offsetY });
+    if (pointers.size === 2 && (gesture == null ? void 0 : gesture.multi)) {
+      const [a, b] = pointers.values(), d = Math.hypot(a.x - b.x, a.y - b.y), x = (a.x + b.x) / 2, y = (a.y + b.y) / 2, p = view.unproject(gesture.x, gesture.y);
+      view.zoom = Math.max(0.15, Math.min(2, view.zoom * d / Math.max(1, gesture.d)));
+      const q = view.project(p.x, p.y);
+      view.x += x - q[0];
+      view.y += y - q[1];
+      gesture = { multi: true, d, x, y };
+    }
+  });
+  canvas.addEventListener("pointerup", (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.delete(e.pointerId);
+    if (!world || !gesture) return;
+    if (gesture.multi) {
+      if (!pointers.size) gesture = null;
+      return;
+    }
+    const a = gesture.start, b = { x: e.offsetX, y: e.offsetY }, ui = world.engines.interface;
+    const units = world.entities.list().filter((u) => u.clan === 1);
+    if (Math.hypot(a.x - b.x, a.y - b.y) > 12) {
+      ui.select(units.filter((u) => {
+        const p = world.engines.movement.position(u.id), [x, y] = view.project(p.x, p.y);
+        return x >= Math.min(a.x, b.x) && x <= Math.max(a.x, b.x) && y >= Math.min(a.y, b.y) && y <= Math.max(a.y, b.y);
+      }).map((u) => u.id));
+    } else {
+      const hit = units.find((u) => {
+        const p = world.engines.movement.position(u.id), [x, y] = view.project(p.x, p.y);
+        return Math.hypot(x - b.x, y - b.y) < 18;
+      });
+      if (hit) ui.select([hit.id]);
+      else if (ui.selection().length) ui.action(1, "move", view.unproject(b.x, b.y));
+    }
+    gesture = null;
+  });
+  canvas.addEventListener("pointercancel", () => {
+    pointers.clear();
+    gesture = null;
+  });
+  $("updateButton").onclick = () => {
+    if (window.GameUpdate) window.GameUpdate.check();
+    else $("saveStatus").textContent = "Mise \xE0 jour disponible uniquement dans Android";
+  };
+  function showPanel(p) {
+    for (const id of ["start", "developer", "updateButton", "saveStatus"]) $(id).hidden = p !== "main";
+    $("devPanel").hidden = p !== "dev";
+    $("battlePanel").hidden = p !== "battle";
+  }
+  $("developer").onclick = () => showPanel("dev");
+  $("devBack").onclick = () => showPanel("main");
+  $("combatTest").onclick = () => showPanel("battle");
+  $("battleBack").onclick = () => showPanel("dev");
+  for (const b of document.querySelectorAll("[data-count]")) b.onclick = () => $("battleCount").value = b.dataset.count;
+  $("battleStart").onclick = () => {
+    const count = Number($("battleCount").value), clans = Number($("battleClans").value);
+    let plan;
+    try {
+      plan = battlePlan(count, $("battleType").value, clans);
+    } catch (e) {
+      alert(e.message);
+      return;
+    }
+    battle = true;
+    goals.clear();
+    world = session.start({ map: { width: 200, height: 200, seed: 42 }, harvestEnabled: false, clans: plan.map((_, i) => ({ id: i + 1, stock: { wood: 0, food: 0, stone: 0, gold: 0 } })) });
+    for (const army of plan) for (const u of army) {
+      const id = world.entities.create({ type: u.type, clan: u.clan, position: u.position, speed: u.type === "archer" ? 2.09 : 2.3 });
+      goals.set(id, u.target);
+      world.engines.movement.order(id, u.target);
+    }
+    $("menu").hidden = true;
+    $("game").hidden = false;
+    view.clear();
+    view.zoom = 0.225;
+    resize();
+    last = performance.now();
+  };
+})();
+</script></body></html>
