@@ -1,0 +1,39 @@
+name: Publication V1
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['v1-source.txt']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble game
+        run: |
+          git clone --depth 1 --branch reconstruction https://github.com/matthieuschwartz-creator/Empire-et-Conquete..git source
+          python3 - <<'PY'
+          import pathlib,re
+          root=pathlib.Path('source/reconstruction')
+          html=(root/'index.html').read_text()
+          def inline(m):
+              p=root/m[1]
+              if not p.exists() and m[1]=='engines/session.js': return ''
+              return '<script>\n'+p.read_text().replace('</script','<\\/script')+'\n</script>'
+          html=re.sub(r'<script src="([^"]+)"></script>',inline,html)
+          version=pathlib.Path('v1-source.txt').read_text().strip()
+          assert re.fullmatch(r'1\.\d+\.\d+',version)
+          html=html.replace('V1.0</small>','V'+version+'</small>')
+          if '</html>' not in html: html+='</html>'
+          pathlib.Path('game-v1.html').write_text(html)
+          pathlib.Path('version-v1.txt').write_text(version)
+          PY
+      - name: Publish
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add game-v1.html version-v1.txt
+          git diff --cached --quiet || git commit -m "Publish V1 update"
+          git push
