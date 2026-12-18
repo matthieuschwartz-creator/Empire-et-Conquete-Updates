@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: matthieuschwartz-creator/Empire-et-Conquete.
-          ref: 02b480cdc91614f215ba8102c07cdb57948e9403
+          ref: f35ef24e1f7b831c273057c1c700e5ce6b1f7a33
           token: ${{ secrets.EMPIRE_SOURCE_TOKEN }}
           path: source
           persist-credentials: false
@@ -24,7 +24,7 @@ jobs:
       - working-directory: source
         run: |
           npm install --no-save --package-lock=false esbuild@0.25.12
-          UPDATE_VERSION=1.0.23 node scripts/bundle.mjs
+          UPDATE_VERSION=1.0.24 node scripts/bundle.mjs
       - run: |
           cp source/update-dist/* .
           git config user.name "github-actions[bot]"
