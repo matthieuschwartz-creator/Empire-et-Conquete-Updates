@@ -1,0 +1,58 @@
+name: Publish V2 update
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/publish-v2.yml']
+permissions:
+  contents: write
+concurrency: publish-v2
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: matthieuschwartz-creator/Empire-et-Conquete.
+          ref: 7236b384fb9b71bd4d8f620917135166053c8ec2
+          token: ${{ secrets.EMPIRE_SOURCE_TOKEN }}
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y blender python3-numpy
+      - run: blender -b -t 2 --python-exit-code 1 --python prototype3d/blender/generate.py
+        working-directory: source
+      - working-directory: source/prototype3d
+        run: |
+          python3 - <<'PY'
+          import base64,pathlib
+          p=pathlib.Path('src.js')
+          model=base64.b64encode(pathlib.Path('public/models/hall.glb').read_bytes()).decode()
+          p.write_text(p.read_text().replace("import.meta.env.BASE_URL+'models/hall.glb'", "'data:model/gltf-binary;base64,"+model+"'"))
+          PY
+          npm install
+          npm run build -- --base=./
+      - run: |
+          python3 - <<'PY'
+          import pathlib,re,json,hashlib,subprocess
+          root=pathlib.Path('source/prototype3d/dist')
+          version=subprocess.check_output(['git','-C','source','rev-parse','HEAD'],text=True).strip()
+          html=(root/'index.html').read_text()
+          html=html.replace('content="embedded"','content="'+version+'"')
+          def inline(m):
+              js=(root/m.group(1).removeprefix('./')).read_text()
+              return '<script type="module">'+js.replace('</script','<\\/script')+'</script>'
+          html,n=re.subn(r'<script type="module"[^>]*src="([^"]+)"[^>]*></script>',inline,html)
+          assert n==1
+          name='game-v2-'+version+'.html'
+          data=html.encode()
+          pathlib.Path(name).write_bytes(data)
+          pathlib.Path('manifest-v2.json').write_text(json.dumps({'version':version,'file':name,'sha256':hashlib.sha256(data).hexdigest()}))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest-v2.json game-v2-*.html
+          git diff --cached --quiet || git commit -m "Publish V2 update payload"
+          git push
